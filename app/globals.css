@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+
+  --font-playfair: serif;
+  --font-montserrat: sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+.font-title {
+  font-family: var(--font-playfair);
+}
+
+.font-body {
+  font-family: var(--font-montserrat);
+}
+
+.gold-text {
+  color: #d4af37;
+}
+
+.gold-gradient {
+  background: linear-gradient(
+          135deg,
+          #d4af37,
+          #f4df8c,
+          #b8860b
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
