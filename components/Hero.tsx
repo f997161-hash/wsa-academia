@@ -6,7 +6,6 @@ import Image from "next/image";
 export default function Hero() {
     return (
         <section className="relative min-h-screen overflow-hidden">
-
             <Image
                 src="/images/hero-bg.jpg"
                 alt="WSA Background"
@@ -78,14 +77,12 @@ export default function Hero() {
         "
             >
                 <div className="max-w-7xl mx-auto px-6 md:px-8 w-full">
-
                     <motion.div
                         initial={{ opacity: 0, y: 40 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1 }}
-                        className="max-w-3xl"
+                        className="max-w-2xl"
                     >
-
                         <h1
                             className="
                 font-title
@@ -116,60 +113,8 @@ export default function Hero() {
                 sm:text-sm
               "
                         >
-                            Douala • Afrique Centrale • Standards Internationaux
+                            DOUALA • AFRIQUE CENTRALE • STANDARDS INTERNATIONAUX
                         </p>
-
-                        <div className="flex flex-wrap gap-3 mt-8">
-
-              <span
-                  className="
-                  px-4
-                  py-2
-                  rounded-full
-                  bg-white/10
-                  backdrop-blur-md
-                  border
-                  border-white/10
-                  text-white
-                  text-sm
-                "
-              >
-                🍷 Sommellerie
-              </span>
-
-                            <span
-                                className="
-                  px-4
-                  py-2
-                  rounded-full
-                  bg-white/10
-                  backdrop-blur-md
-                  border
-                  border-white/10
-                  text-white
-                  text-sm
-                "
-                            >
-                🥃 Spiritueux
-              </span>
-
-                            <span
-                                className="
-                  px-4
-                  py-2
-                  rounded-full
-                  bg-white/10
-                  backdrop-blur-md
-                  border
-                  border-white/10
-                  text-white
-                  text-sm
-                "
-                            >
-                🎓 Certification Professionnelle
-              </span>
-
-                        </div>
 
                         <p
                             className="
@@ -186,37 +131,6 @@ export default function Hero() {
                             du vin, des spiritueux et du service professionnel.
                         </p>
 
-                        <div className="flex flex-wrap gap-8 mt-10">
-
-                            <div>
-                                <h3 className="text-3xl font-bold text-[#D4AF37]">
-                                    10+
-                                </h3>
-                                <p className="text-gray-400 text-sm">
-                                    Années d'expérience FMCG
-                                </p>
-                            </div>
-
-                            <div>
-                                <h3 className="text-3xl font-bold text-[#D4AF37]">
-                                    1ère
-                                </h3>
-                                <p className="text-gray-400 text-sm">
-                                    Académie sous-régionale
-                                </p>
-                            </div>
-
-                            <div>
-                                <h3 className="text-3xl font-bold text-[#D4AF37]">
-                                    100%
-                                </h3>
-                                <p className="text-gray-400 text-sm">
-                                    Excellence & Passion
-                                </p>
-                            </div>
-
-                        </div>
-
                         <div
                             className="
                 flex
@@ -227,7 +141,6 @@ export default function Hero() {
                 sm:flex-row
               "
                         >
-
                             <a
                                 href="#programs"
                                 className="
@@ -275,16 +188,12 @@ Merci.`
                   hover:scale-105
                 "
                             >
-                                Nous contacter sur WhatsApp
+                                Nous contacter
                             </a>
-
                         </div>
-
                     </motion.div>
-
                 </div>
             </div>
-
         </section>
     );
 }
