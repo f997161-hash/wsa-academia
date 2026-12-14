@@ -179,12 +179,12 @@ export default function Contact() {
                     </p>
 
                     <a
-                        href="https://wsa-cameroun.com"
+                        href="https://wsa-academia.vercel.app"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-[#D4AF37] text-lg"
                     >
-                        wsa-cameroun.com
+                        wsa-academia.vercel.app
                     </a>
 
                     <p className="text-gray-400 mt-8 mb-3">
