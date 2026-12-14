@@ -50,7 +50,7 @@ export default function Gallery() {
         <>
             <section
                 id="gallery"
-                className="bg-black py-24 px-8"
+                className="bg-black py-24 px-6 md:px-8"
             >
                 <div className="max-w-7xl mx-auto">
 
@@ -65,7 +65,7 @@ export default function Gallery() {
                             Galerie
                         </p>
 
-                        <h2 className="font-title text-5xl text-white mt-4">
+                        <h2 className="font-title text-4xl md:text-5xl text-white mt-4">
                             L'Univers WSA
                         </h2>
 
@@ -75,7 +75,7 @@ export default function Gallery() {
                         </p>
                     </motion.div>
 
-                    <div className="grid md:grid-cols-3 gap-8">
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
                         {images.map((image, index) => (
                             <motion.div
@@ -88,113 +88,112 @@ export default function Gallery() {
                                     delay: index * 0.1,
                                 }}
                                 whileHover={{
-                                    y: -10,
+                                    y: -8,
                                 }}
                                 onClick={() => setSelectedImage(index)}
                                 className="
-                                    relative
-                                    h-96
-                                    overflow-hidden
-                                    rounded-3xl
-                                    group
-                                    border
-                                    border-[#D4AF37]/20
-                                    hover:border-[#D4AF37]
-                                    transition-all
-                                    duration-500
-                                    cursor-pointer
-                                "
+                  relative
+                  h-80
+                  md:h-96
+                  overflow-hidden
+                  rounded-3xl
+                  group
+                  border
+                  border-[#D4AF37]/20
+                  hover:border-[#D4AF37]
+                  transition-all
+                  duration-500
+                  cursor-pointer
+                  hover:shadow-[0_0_40px_rgba(212,175,55,0.25)]
+                "
                             >
-
                                 <Image
                                     src={image.src}
                                     alt={image.title}
                                     fill
                                     className="
-                                        object-cover
-                                        transition-all
-                                        duration-700
-                                        group-hover:scale-110
-                                    "
+                    object-cover
+                    transition-all
+                    duration-700
+                    group-hover:scale-110
+                  "
                                 />
 
                                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
 
                                 <div
                                     className="
-                                        absolute
-                                        inset-0
-                                        bg-[#D4AF37]/0
-                                        group-hover:bg-[#D4AF37]/10
-                                        transition-all
-                                        duration-500
-                                    "
+                    absolute
+                    inset-0
+                    bg-[#D4AF37]/0
+                    group-hover:bg-[#D4AF37]/10
+                    transition-all
+                    duration-500
+                  "
                                 />
 
                                 <div
                                     className="
-                                        absolute
-                                        bottom-0
-                                        left-0
-                                        right-0
-                                        p-6
-                                    "
+                    absolute
+                    bottom-0
+                    left-0
+                    right-0
+                    p-6
+                  "
                                 >
                                     <h3
                                         className="
-                                            text-white
-                                            text-2xl
-                                            font-semibold
-                                            translate-y-4
-                                            opacity-0
-                                            group-hover:translate-y-0
-                                            group-hover:opacity-100
-                                            transition-all
-                                            duration-500
-                                        "
+                      text-white
+                      text-xl
+                      md:text-2xl
+                      font-semibold
+                      opacity-100
+                      md:opacity-0
+                      md:translate-y-4
+                      group-hover:translate-y-0
+                      group-hover:opacity-100
+                      transition-all
+                      duration-500
+                    "
                                     >
                                         {image.title}
                                     </h3>
                                 </div>
-
                             </motion.div>
                         ))}
 
                     </div>
-
                 </div>
             </section>
 
             <AnimatePresence>
 
                 {selectedImage !== null && (
-
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         className="
-                            fixed
-                            inset-0
-                            z-[9999]
-                            bg-black/95
-                            flex
-                            items-center
-                            justify-center
-                            px-4
-                        "
+              fixed
+              inset-0
+              z-[9999]
+              bg-black/95
+              flex
+              items-center
+              justify-center
+              px-4
+            "
                     >
-
                         <button
                             onClick={() => setSelectedImage(null)}
                             className="
-                                absolute
-                                top-6
-                                right-6
-                                text-white
-                                text-4xl
-                                z-10
-                            "
+                absolute
+                top-6
+                right-6
+                text-white
+                text-4xl
+                z-20
+              "
                         >
                             ✕
                         </button>
@@ -202,18 +201,25 @@ export default function Gallery() {
                         <button
                             onClick={previousImage}
                             className="
-                                absolute
-                                left-4
-                                md:left-10
-                                text-white
-                                text-4xl
-                                z-10
-                            "
+                absolute
+                left-2
+                md:left-8
+                w-12
+                h-12
+                rounded-full
+                bg-white/10
+                text-white
+                text-2xl
+                z-20
+                hover:bg-[#D4AF37]
+                hover:text-black
+                transition-all
+              "
                         >
                             ←
                         </button>
 
-                        <div className="relative w-full max-w-5xl h-[80vh]">
+                        <div className="relative w-full max-w-6xl h-[80vh]">
 
                             <Image
                                 src={images[selectedImage].src}
@@ -227,31 +233,43 @@ export default function Gallery() {
                         <button
                             onClick={nextImage}
                             className="
-                                absolute
-                                right-4
-                                md:right-10
-                                text-white
-                                text-4xl
-                                z-10
-                            "
+                absolute
+                right-2
+                md:right-8
+                w-12
+                h-12
+                rounded-full
+                bg-white/10
+                text-white
+                text-2xl
+                z-20
+                hover:bg-[#D4AF37]
+                hover:text-black
+                transition-all
+              "
                         >
                             →
                         </button>
 
                         <div
                             className="
-                                absolute
-                                bottom-8
-                                text-center
-                            "
+                absolute
+                bottom-8
+                left-1/2
+                -translate-x-1/2
+                text-center
+              "
                         >
+                            <p className="text-[#D4AF37] text-sm mb-2">
+                                {selectedImage + 1} / {images.length}
+                            </p>
+
                             <h3 className="text-2xl text-white">
                                 {images[selectedImage].title}
                             </h3>
                         </div>
 
                     </motion.div>
-
                 )}
 
             </AnimatePresence>
