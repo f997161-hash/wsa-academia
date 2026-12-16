@@ -1,22 +1,71 @@
 @import "tailwindcss";
 
+/* =========================================
+   WSA ACADEMIA — IDENTITÉ VISUELLE
+========================================= */
+
 :root {
-  --background: #000000;
+  /* Couleurs principales */
+  --background: #050505;
   --foreground: #ffffff;
 
+  /* Palette dorée */
+  --gold: #d4af37;
+  --gold-light: #f4df8c;
+  --gold-dark: #a67c18;
+  --gold-champagne: #e8d5a3;
+
+  /* Couleurs secondaires */
+  --surface: #101010;
+  --surface-light: #181818;
+  --border: rgba(212, 175, 55, 0.2);
+
+  /* Typographies */
   --font-playfair: serif;
   --font-montserrat: sans-serif;
 }
 
+/* =========================================
+   CONFIGURATION GÉNÉRALE
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 110px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-montserrat);
+  -webkit-font-smoothing: antialiased;
 }
+
+/* =========================================
+   NAVIGATION ET SECTIONS
+========================================= */
+
+section[id],
+div[id] {
+  scroll-margin-top: 110px;
+}
+
+/* Évite les décalages horizontaux */
+main {
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* =========================================
+   TYPOGRAPHIES
+========================================= */
 
 .font-title {
   font-family: var(--font-playfair);
@@ -26,24 +75,139 @@ body {
   font-family: var(--font-montserrat);
 }
 
+/* =========================================
+   COULEURS DORÉES
+========================================= */
+
 .gold-text {
-  color: #d4af37;
+  color: var(--gold);
 }
 
 .gold-gradient {
   background: linear-gradient(
           135deg,
-          #d4af37,
-          #f4df8c,
-          #b8860b
+          #a67c18 0%,
+          #d4af37 30%,
+          #fff0b3 50%,
+          #d4af37 70%,
+          #a67c18 100%
   );
+
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
+  color: transparent;
 }
+
+.gold-border {
+  border: 1px solid var(--border);
+}
+
+/* =========================================
+   CONTENEURS
+========================================= */
 
 .section-container {
   max-width: 1400px;
   margin: 0 auto;
   padding-left: 2rem;
   padding-right: 2rem;
+}
+
+/* =========================================
+   SÉLECTION DU TEXTE
+========================================= */
+
+::selection {
+  background: var(--gold);
+  color: #000000;
+}
+
+/* =========================================
+   BARRE DE DÉFILEMENT
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+          180deg,
+          #d4af37,
+          #8f6b16
+  );
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f4df8c;
+}
+
+/* =========================================
+   BOUTONS ET INTERACTIONS
+========================================= */
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* =========================================
+   ACCESSIBILITÉ
+========================================= */
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .section-container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: 85px;
+  }
+
+  html {
+    scroll-padding-top: 85px;
+  }
+}
+
+/* =========================================
+   RESPECT DES PRÉFÉRENCES D'ANIMATION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

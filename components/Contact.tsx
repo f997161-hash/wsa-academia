@@ -1,202 +1,149 @@
+
 "use client";
 
 import {
-    FaWhatsapp,
-    FaFacebookF,
-    FaFacebookMessenger,
+  FaWhatsapp,
+  FaFacebookF,
+  FaFacebookMessenger,
 } from "react-icons/fa";
 
 export default function Contact() {
-    return (
-        <section
-            id="contact"
-            className="py-24 px-8 bg-gradient-to-b from-black to-[#0d0d0d]"
-        >
-            <div className="max-w-6xl mx-auto text-center">
+  return (
+    <section
+      id="contact"
+      className="py-24 px-8 bg-gradient-to-b from-black to-[#0d0d0d]"
+    >
+      <div className="max-w-6xl mx-auto text-center">
 
-                <p className="text-[#D4AF37] uppercase tracking-[0.3em] text-sm">
-                    Contact
-                </p>
+        <p className="text-[#D4AF37] uppercase tracking-[0.3em] text-sm">
+          Contact
+        </p>
 
-                <h2 className="font-title text-5xl lg:text-6xl mt-4 text-white">
-                    Prêt à rejoindre l'élite des métiers du vin ?
-                </h2>
+        <h2 className="font-title text-5xl lg:text-6xl mt-4 text-white">
+          Prêt à rejoindre l'élite des métiers du vin ?
+        </h2>
 
-                <p className="text-gray-400 mt-6 max-w-2xl mx-auto text-lg">
-                    Rejoignez Wines & Spirits Academia et découvrez des
-                    formations d'excellence dédiées aux futurs professionnels
-                    du vin, des spiritueux et du service premium.
-                </p>
+        <p className="text-gray-400 mt-6 max-w-2xl mx-auto text-lg">
+          Rejoignez Wines & Spirits Academia et découvrez des
+          formations d'excellence dédiées aux futurs professionnels
+          du vin, des spiritueux et du service premium.
+        </p>
 
-                <div className="mt-10">
+        <div className="mt-10">
+          <a
+            href="https://wa.me/237677596991"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#D4AF37] text-black px-8 py-4 rounded-full font-semibold hover:scale-105 hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] transition-all duration-300"
+          >
+            Commencer maintenant
+          </a>
+        </div>
 
-                    <a
-                        href="https://wa.me/237677596991"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="
-                            bg-[#D4AF37]
-                            text-black
-                            px-8
-                            py-4
-                            rounded-full
-                            font-semibold
-                            hover:scale-105
-                            hover:shadow-[0_0_30px_rgba(212,175,55,0.5)]
-                            transition-all
-                            duration-300
-                        "
-                    >
-                        Commencer maintenant
-                    </a>
+        <div className="grid md:grid-cols-3 gap-8 mt-20">
 
-                </div>
+          {/* WHATSAPP */}
+          <a
+            href="https://wa.me/237677596991"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-10 rounded-3xl border border-[#D4AF37]/20 hover:border-[#D4AF37] hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(212,175,55,0.15)] transition-all duration-500"
+          >
+            <FaWhatsapp
+              size={50}
+              className="mx-auto text-[#D4AF37]"
+            />
 
-                <div className="grid md:grid-cols-3 gap-8 mt-20">
+            <h3 className="font-title text-2xl mt-6 text-white">
+              WhatsApp
+            </h3>
 
-                    {/* WHATSAPP */}
+            <p className="text-gray-400 mt-4">
+              +237 677 59 69 91
+            </p>
+          </a>
 
-                    <a
-                        href="https://wa.me/237677596991"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="
-                            p-10
-                            rounded-3xl
-                            border
-                            border-[#D4AF37]/20
-                            hover:border-[#D4AF37]
-                            hover:-translate-y-2
-                            hover:shadow-[0_0_30px_rgba(212,175,55,0.15)]
-                            transition-all
-                            duration-500
-                        "
-                    >
-                        <FaWhatsapp
-                            size={50}
-                            className="mx-auto text-[#D4AF37]"
-                        />
+          {/* FACEBOOK */}
+          <a
+            href="https://facebook.com/winesandspirit.academia"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-10 rounded-3xl border border-[#D4AF37]/20 hover:border-[#D4AF37] hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(212,175,55,0.15)] transition-all duration-500"
+          >
+            <FaFacebookF
+              size={50}
+              className="mx-auto text-[#D4AF37]"
+            />
 
-                        <h3 className="font-title text-2xl mt-6 text-white">
-                            WhatsApp
-                        </h3>
+            <h3 className="font-title text-2xl mt-6 text-white">
+              Facebook
+            </h3>
 
-                        <p className="text-gray-400 mt-4">
-                            +237 677 59 69 91
-                        </p>
-                    </a>
+            <p className="text-gray-400 mt-4">
+              Wines & Spirits Academia
+            </p>
+          </a>
 
-                    {/* FACEBOOK */}
+          {/* MESSENGER */}
+          <a
+            href="https://m.me/winesandspirit.academia"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-10 rounded-3xl border border-[#D4AF37]/20 hover:border-[#D4AF37] hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(212,175,55,0.15)] transition-all duration-500"
+          >
+            <FaFacebookMessenger
+              size={50}
+              className="mx-auto text-[#D4AF37]"
+            />
 
-                    <a
-                        href="https://facebook.com/winesandspirit.academia"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="
-                            p-10
-                            rounded-3xl
-                            border
-                            border-[#D4AF37]/20
-                            hover:border-[#D4AF37]
-                            hover:-translate-y-2
-                            hover:shadow-[0_0_30px_rgba(212,175,55,0.15)]
-                            transition-all
-                            duration-500
-                        "
-                    >
-                        <FaFacebookF
-                            size={50}
-                            className="mx-auto text-[#D4AF37]"
-                        />
+            <h3 className="font-title text-2xl mt-6 text-white">
+              Messenger
+            </h3>
 
-                        <h3 className="font-title text-2xl mt-6 text-white">
-                            Facebook
-                        </h3>
+            <p className="text-gray-400 mt-4">
+              Contact direct
+            </p>
+          </a>
 
-                        <p className="text-gray-400 mt-4">
-                            Wines & Spirits Academia
-                        </p>
-                    </a>
+        </div>
 
-                    {/* MESSENGER */}
+        <div className="mt-16 p-8 rounded-3xl bg-[#111111] border border-[#D4AF37]/20">
 
-                    <a
-                        href="https://m.me/winesandspirit.academia"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="
-                            p-10
-                            rounded-3xl
-                            border
-                            border-[#D4AF37]/20
-                            hover:border-[#D4AF37]
-                            hover:-translate-y-2
-                            hover:shadow-[0_0_30px_rgba(212,175,55,0.15)]
-                            transition-all
-                            duration-500
-                        "
-                    >
-                        <FaFacebookMessenger
-                            size={50}
-                            className="mx-auto text-[#D4AF37]"
-                        />
+          <p className="text-gray-400 mb-3">
+            Email
+          </p>
 
-                        <h3 className="font-title text-2xl mt-6 text-white">
-                            Messenger
-                        </h3>
+          <a
+            href="mailto:office@wsa-cameroun.com"
+            className="text-[#D4AF37] text-lg"
+          >
+            office@wsa-cameroun.com
+          </a>
 
-                        <p className="text-gray-400 mt-4">
-                            Contact direct
-                        </p>
-                    </a>
+          <p className="text-gray-400 mt-8 mb-3">
+            Site Web
+          </p>
 
-                </div>
+          <a
+            href="https://www.wsa-cameroun.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#D4AF37] text-lg"
+          >
+            www.wsa-cameroun.com
+          </a>
 
-                <div
-                    className="
-                        mt-16
-                        p-8
-                        rounded-3xl
-                        bg-[#111111]
-                        border
-                        border-[#D4AF37]/20
-                    "
-                >
+          <p className="text-gray-400 mt-8 mb-3">
+            Localisation
+          </p>
 
-                    <p className="text-gray-400 mb-3">
-                        Email
-                    </p>
+          <p className="text-white">
+            Yaoundé, Cameroun
+          </p>
 
-                    <a
-                        href="mailto:office@wsa-cameroun.com"
-                        className="text-[#D4AF37] text-lg"
-                    >
-                        office@wsa-cameroun.com
-                    </a>
+        </div>
 
-                    <p className="text-gray-400 mt-8 mb-3">
-                        Site Web
-                    </p>
-
-                    <a
-                        href="https://www.wsa-cameroun.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#D4AF37] text-lg"
-                    >
-                        www.wsa-cameroun.com
-                    </a>
-
-                    <p className="text-gray-400 mt-8 mb-3">
-                        Localisation
-                    </p>
-
-                    <p className="text-white">
-                        Yaoundé, Cameroun
-                    </p>
-
-                </div>
-
-            </div>
-        </section>
-    )}
+      </div>
+    </section>
+  );
+}

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -10,8 +11,10 @@ export default function Prestige() {
     ];
 
     return (
-        <section className="bg-[#080808] border-y border-[#D4AF37]/10 overflow-hidden">
-
+        <section
+            id="prestige"
+            className="bg-[#080808] border-y border-[#D4AF37]/10 overflow-hidden"
+        >
             <div className="max-w-7xl mx-auto px-8 py-20">
 
                 <motion.div
@@ -55,35 +58,9 @@ export default function Prestige() {
                                 y: -8,
                                 scale: 1.02,
                             }}
-                            className="
-                                bg-black
-                                border
-                                border-[#D4AF37]/20
-                                rounded-3xl
-                                p-8
-                                text-center
-                                transition-all
-                                duration-500
-                                hover:border-[#D4AF37]
-                                hover:shadow-[0_0_35px_rgba(212,175,55,0.20)]
-                            "
+                            className="bg-black border border-[#D4AF37]/20 rounded-3xl p-8 text-center transition-all duration-500 hover:border-[#D4AF37] hover:shadow-[0_0_35px_rgba(212,175,55,0.20)]"
                         >
-                            <div
-                                className="
-                                    w-16
-                                    h-16
-                                    mx-auto
-                                    mb-6
-                                    rounded-full
-                                    bg-[#D4AF37]/10
-                                    flex
-                                    items-center
-                                    justify-center
-                                    text-[#D4AF37]
-                                    text-2xl
-                                    font-bold
-                                "
-                            >
+                            <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-[#D4AF37]/10 flex items-center justify-center text-[#D4AF37] text-2xl font-bold">
                                 ✦
                             </div>
 
@@ -96,7 +73,6 @@ export default function Prestige() {
                 </div>
 
             </div>
-
         </section>
     );
 }

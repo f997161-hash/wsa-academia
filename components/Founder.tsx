@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 export default function Founder() {
     return (
         <section
-            id="about"
+            id="founder"
             className="bg-black py-20 md:py-28 px-6 md:px-8 relative overflow-hidden"
         >
             <div className="absolute top-0 right-0 w-64 h-64 md:w-96 md:h-96 bg-[#D4AF37]/10 blur-[120px] rounded-full" />
