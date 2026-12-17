@@ -1,171 +1,683 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Eye, Target, Gem, Sparkles } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+
+import {
+    Eye,
+    Target,
+    Award,
+    BookOpen,
+    Heart,
+    ShieldCheck,
+    Sparkles,
+} from "lucide-react";
 
 const values = [
-    "Excellence",
-    "Passion",
-    "Transmission",
-    "Élégance",
-    "Innovation",
+    {
+        name: "EXCELLENCE",
+        description: "qualité et rigueur",
+        icon: Award,
+    },
+    {
+        name: "TRANSMISSION",
+        description: "partager le savoir",
+        icon: BookOpen,
+    },
+    {
+        name: "PASSION",
+        description: "cultiver la curiosité",
+        icon: Heart,
+    },
+    {
+        name: "PROFESSIONNALISME",
+        description: "promouvoir les bonnes pratiques",
+        icon: ShieldCheck,
+    },
 ];
 
 export default function VisionMissionValues() {
+    const shouldReduceMotion = useReducedMotion();
+
+    const reveal = {
+        initial: shouldReduceMotion
+            ? false
+            : { opacity: 0, y: 35 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.15 },
+    };
+
     return (
         <section
             id="vision"
-            className="relative overflow-hidden bg-[#F8F5F0] py-24 lg:py-32"
+            aria-labelledby="vmv-title"
+            className="
+                relative
+                isolate
+                overflow-hidden
+                bg-[#F8F3EA]
+                px-5
+                py-20
+                sm:px-8
+                md:py-28
+                lg:py-32
+            "
         >
-            {/* Décors de fond */}
-            <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-10 left-10 w-72 h-72 bg-amber-300/20 rounded-full blur-3xl" />
+            {/* =====================================
+                DÉCORATIONS DE FOND
+            ===================================== */}
 
-                <div className="absolute bottom-0 right-0 w-96 h-96 bg-yellow-500/10 rounded-full blur-3xl" />
+            <div
+                aria-hidden="true"
+                className="
+                    pointer-events-none
+                    absolute
+                    -left-40
+                    top-0
+                    -z-10
+                    h-[450px]
+                    w-[450px]
+                    rounded-full
+                    bg-[#F1DFE1]/60
+                    blur-[100px]
+                "
+            />
 
-                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] border border-amber-200/30 rounded-full" />
+            <div
+                aria-hidden="true"
+                className="
+                    pointer-events-none
+                    absolute
+                    -right-40
+                    bottom-0
+                    -z-10
+                    h-[500px]
+                    w-[500px]
+                    rounded-full
+                    bg-[#E8D5A3]/35
+                    blur-[110px]
+                "
+            />
 
-                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] border border-amber-200/20 rounded-full" />
-            </div>
+            <div className="relative mx-auto max-w-7xl">
 
-            <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
-                {/* Header */}
+                {/* =====================================
+                    EN-TÊTE
+                ===================================== */}
+
                 <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    {...reveal}
                     transition={{ duration: 0.7 }}
-                    viewport={{ once: true }}
-                    className="text-center mb-20"
+                    className="mb-16 text-center md:mb-20"
                 >
-          <span className="inline-block text-[#B8860B] font-semibold tracking-[0.4em] uppercase mb-4">
-            Notre ADN
-          </span>
+                    <div
+                        className="
+                            mb-6
+                            flex
+                            items-center
+                            justify-center
+                            gap-4
+                        "
+                    >
+                        <span className="h-px w-9 bg-[#B87550]" />
 
-                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#111111]">
-                        Vision • Mission • Valeurs
+                        <p
+                            className="
+                                text-xs
+                                font-semibold
+                                uppercase
+                                tracking-[0.2em]
+                                text-[#651D32]
+                                sm:text-sm
+                                sm:tracking-[0.3em]
+                            "
+                        >
+                            WINES AND SPIRIT ACADEMIA
+                        </p>
+
+                        <span className="h-px w-9 bg-[#B87550]" />
+                    </div>
+
+                    <h2
+                        id="vmv-title"
+                        className="
+                            font-title
+                            text-4xl
+                            font-semibold
+                            leading-tight
+                            tracking-tight
+                            text-[#35101F]
+                            sm:text-5xl
+                            lg:text-6xl
+                        "
+                    >
+                        Mission, vision
+                        <span className="block text-[#85364D]">
+                            et valeurs
+                        </span>
                     </h2>
 
-                    <div className="w-24 h-1 bg-[#B8860B] mx-auto mt-6 rounded-full" />
-
-                    <p className="max-w-3xl mx-auto mt-8 text-lg text-gray-600 leading-relaxed">
-                        WSA Cameroun ne se limite pas à transmettre des connaissances.
-                        Nous inspirons une culture de l’excellence, du raffinement et du
-                        professionnalisme afin de façonner une nouvelle génération
-                        d’ambassadeurs du vin, des spiritueux et des métiers du service.
-                    </p>
+                    <div
+                        aria-hidden="true"
+                        className="
+                            mx-auto
+                            mt-7
+                            h-[2px]
+                            w-24
+                            bg-gradient-to-r
+                            from-[#651D32]
+                            via-[#B87550]
+                            to-[#D4AF37]
+                        "
+                    />
                 </motion.div>
 
-                {/* Cartes */}
-                <div className="grid lg:grid-cols-3 gap-8">
-                    {/* Vision */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -80 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8 }}
-                        viewport={{ once: true }}
-                        whileHover={{ y: -12 }}
-                        className="group bg-white rounded-3xl p-8 shadow-xl border border-amber-100 hover:border-[#B8860B]/30 transition-all duration-500"
+                {/* =====================================
+                    MISSION ET VISION
+                ===================================== */}
+
+                <div
+                    className="
+                        grid
+                        grid-cols-1
+                        gap-6
+                        lg:grid-cols-2
+                        lg:gap-8
+                    "
+                >
+
+                    {/* NOTRE MISSION */}
+
+                    <motion.article
+                        {...reveal}
+                        transition={{
+                            duration: 0.7,
+                            delay: 0.1,
+                        }}
+                        whileHover={
+                            shouldReduceMotion
+                                ? undefined
+                                : { y: -6 }
+                        }
+                        className="
+                            relative
+                            overflow-hidden
+                            rounded-[28px]
+                            border
+                            border-[#85364D]/40
+                            bg-gradient-to-br
+                            from-[#651D32]
+                            via-[#502033]
+                            to-[#35101F]
+                            p-7
+                            text-[#F8F3EA]
+                            shadow-[0_20px_60px_rgba(101,29,50,0.18)]
+                            sm:p-9
+                            lg:p-11
+                        "
                     >
-                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#B8860B] to-yellow-500 flex items-center justify-center mb-8">
-                            <Eye size={30} className="text-white" />
-                        </div>
+                        <div
+                            aria-hidden="true"
+                            className="
+                                pointer-events-none
+                                absolute
+                                -right-16
+                                -top-16
+                                h-56
+                                w-56
+                                rounded-full
+                                bg-[#B87550]/20
+                                blur-3xl
+                            "
+                        />
 
-                        <h3 className="text-3xl font-bold text-[#111111] mb-6">
-                            Vision
-                        </h3>
+                        <div className="relative z-10">
 
-                        <p className="text-gray-600 leading-relaxed">
-                            Faire de WSA Cameroun la référence africaine de la formation aux
-                            métiers du vin, des spiritueux, du service et de l’hospitalité,
-                            tout en développant une véritable culture de l’excellence à
-                            l’échelle internationale.
-                        </p>
-                    </motion.div>
-
-                    {/* Mission */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 80 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8 }}
-                        viewport={{ once: true }}
-                        whileHover={{ y: -12 }}
-                        className="group bg-[#111111] rounded-3xl p-8 shadow-2xl overflow-hidden relative"
-                    >
-                        <div className="absolute inset-0 bg-gradient-to-br from-[#B8860B]/10 to-transparent" />
-
-                        <div className="relative">
-                            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#B8860B] to-yellow-500 flex items-center justify-center mb-8">
-                                <Target size={30} className="text-white" />
+                            <div
+                                className="
+                                    mb-8
+                                    flex
+                                    h-16
+                                    w-16
+                                    items-center
+                                    justify-center
+                                    rounded-2xl
+                                    border
+                                    border-[#E8D5A3]/30
+                                    bg-[#E8D5A3]/15
+                                "
+                            >
+                                <Target
+                                    size={30}
+                                    strokeWidth={1.6}
+                                    className="text-[#F4DF8C]"
+                                    aria-hidden="true"
+                                />
                             </div>
 
-                            <h3 className="text-3xl font-bold text-white mb-6">
-                                Mission
+                            <div
+                                aria-hidden="true"
+                                className="
+                                    mb-6
+                                    h-[2px]
+                                    w-14
+                                    bg-[#D4AF37]
+                                "
+                            />
+
+                            <h3
+                                className="
+                                    font-title
+                                    mb-6
+                                    text-3xl
+                                    font-semibold
+                                    text-[#F4DF8C]
+                                    sm:text-4xl
+                                "
+                            >
+                                Notre mission
                             </h3>
 
-                            <p className="text-gray-300 leading-relaxed">
-                                Former, accompagner et professionnaliser les acteurs de
-                                l’hôtellerie, de la restauration et du secteur événementiel en
-                                leur offrant une expertise reconnue, des expériences pratiques
-                                et des standards alignés sur les meilleures références
-                                internationales.
+                            <p
+                                className="
+                                    text-base
+                                    leading-[1.9]
+                                    text-[#F8F3EA]
+                                    sm:text-lg
+                                "
+                            >
+                                Transmettre, former et développer
+                                la culture du vin et des spiritueux
+                                à travers des formations pédagogiques,
+                                des masterclasses et des expériences
+                                de découverte et de dégustation.
                             </p>
-                        </div>
-                    </motion.div>
 
-                    {/* Valeurs */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 80 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8 }}
-                        viewport={{ once: true }}
-                        whileHover={{ y: -12 }}
-                        className="group bg-white rounded-3xl p-8 shadow-xl border border-amber-100 hover:border-[#B8860B]/30 transition-all duration-500"
+                        </div>
+                    </motion.article>
+
+                    {/* NOTRE VISION */}
+
+                    <motion.article
+                        {...reveal}
+                        transition={{
+                            duration: 0.7,
+                            delay: 0.2,
+                        }}
+                        whileHover={
+                            shouldReduceMotion
+                                ? undefined
+                                : { y: -6 }
+                        }
+                        className="
+                            relative
+                            overflow-hidden
+                            rounded-[28px]
+                            border
+                            border-[#D4AF37]/35
+                            bg-gradient-to-br
+                            from-[#F4E8D3]
+                            via-[#EDE0C8]
+                            to-[#E8D5A3]
+                            p-7
+                            text-[#35101F]
+                            shadow-[0_20px_60px_rgba(101,29,50,0.10)]
+                            sm:p-9
+                            lg:p-11
+                        "
                     >
-                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#B8860B] to-yellow-500 flex items-center justify-center mb-8">
-                            <Gem size={30} className="text-white" />
+                        <div
+                            aria-hidden="true"
+                            className="
+                                pointer-events-none
+                                absolute
+                                -right-16
+                                -top-16
+                                h-56
+                                w-56
+                                rounded-full
+                                bg-[#D4AF37]/25
+                                blur-3xl
+                            "
+                        />
+
+                        <div className="relative z-10">
+
+                            <div
+                                className="
+                                    mb-8
+                                    flex
+                                    h-16
+                                    w-16
+                                    items-center
+                                    justify-center
+                                    rounded-2xl
+                                    border
+                                    border-[#651D32]/15
+                                    bg-[#651D32]/10
+                                "
+                            >
+                                <Eye
+                                    size={30}
+                                    strokeWidth={1.6}
+                                    className="text-[#651D32]"
+                                    aria-hidden="true"
+                                />
+                            </div>
+
+                            <div
+                                aria-hidden="true"
+                                className="
+                                    mb-6
+                                    h-[2px]
+                                    w-14
+                                    bg-[#651D32]
+                                "
+                            />
+
+                            <h3
+                                className="
+                                    font-title
+                                    mb-6
+                                    text-3xl
+                                    font-semibold
+                                    text-[#651D32]
+                                    sm:text-4xl
+                                "
+                            >
+                                Notre vision
+                            </h3>
+
+                            <p
+                                className="
+                                    text-base
+                                    leading-[1.9]
+                                    text-[#35101F]
+                                    sm:text-lg
+                                "
+                            >
+                                Devenir une référence dans
+                                la formation et la transmission
+                                du savoir autour du vin
+                                et des spiritueux.
+                            </p>
+
                         </div>
+                    </motion.article>
 
-                        <h3 className="text-3xl font-bold text-[#111111] mb-6">
-                            Valeurs
-                        </h3>
-
-                        <div className="space-y-4">
-                            {values.map((value) => (
-                                <div
-                                    key={value}
-                                    className="flex items-center gap-3"
-                                >
-                                    <Sparkles
-                                        size={18}
-                                        className="text-[#B8860B]"
-                                    />
-
-                                    <span className="text-gray-700">
-                    {value}
-                  </span>
-                                </div>
-                            ))}
-                        </div>
-                    </motion.div>
                 </div>
 
-                {/* Citation */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    transition={{ delay: 0.2 }}
-                    viewport={{ once: true }}
-                    className="mt-24"
-                >
-                    <div className="bg-white/60 backdrop-blur-sm rounded-3xl p-10 border border-amber-100 text-center max-w-5xl mx-auto">
-                        <p className="text-2xl md:text-3xl text-[#111111] italic font-light leading-relaxed">
-                            « Nous formons les talents qui élèvent les standards de
-                            l’hospitalité, du vin et du service en Afrique. »
-                        </p>
+                {/* =====================================
+                    NOS VALEURS
+                ===================================== */}
 
-                        <div className="mt-6 w-16 h-1 bg-[#B8860B] mx-auto rounded-full" />
+                <div className="mt-20 md:mt-28">
+
+                    <motion.div
+                        {...reveal}
+                        transition={{ duration: 0.7 }}
+                        className="mb-12 text-center"
+                    >
+                        <div
+                            className="
+                                mb-5
+                                flex
+                                items-center
+                                justify-center
+                            "
+                        >
+                            <Sparkles
+                                size={28}
+                                strokeWidth={1.5}
+                                className="text-[#B87550]"
+                                aria-hidden="true"
+                            />
+                        </div>
+
+                        <h3
+                            className="
+                                font-title
+                                text-3xl
+                                font-semibold
+                                tracking-wide
+                                text-[#651D32]
+                                sm:text-4xl
+                            "
+                        >
+                            NOS VALEURS
+                        </h3>
+
+                        <div
+                            aria-hidden="true"
+                            className="
+                                mx-auto
+                                mt-6
+                                h-[2px]
+                                w-16
+                                bg-[#B87550]
+                            "
+                        />
+
+                    </motion.div>
+
+                    {/* CARTES DES VALEURS */}
+
+                    <div
+                        className="
+                            grid
+                            grid-cols-1
+                            gap-5
+                            sm:grid-cols-2
+                            lg:gap-6
+                        "
+                    >
+                        {values.map((value, index) => {
+                            const Icon = value.icon;
+
+                            return (
+                                <motion.article
+                                    key={value.name}
+                                    {...reveal}
+                                    transition={{
+                                        duration: 0.6,
+                                        delay: shouldReduceMotion
+                                            ? 0
+                                            : index * 0.1,
+                                    }}
+                                    whileHover={
+                                        shouldReduceMotion
+                                            ? undefined
+                                            : { y: -5 }
+                                    }
+                                    className="
+                                        group
+                                        relative
+                                        flex
+                                        min-h-[185px]
+                                        flex-col
+                                        items-center
+                                        justify-center
+                                        overflow-hidden
+                                        rounded-[24px]
+                                        border
+                                        border-[#651D32]/10
+                                        bg-[#F1DFE1]
+                                        px-5
+                                        py-8
+                                        text-center
+                                        shadow-[0_12px_35px_rgba(101,29,50,0.06)]
+                                        transition-colors
+                                        duration-300
+                                        hover:border-[#B87550]/40
+                                        hover:bg-[#EBD5D9]
+                                        sm:px-8
+                                    "
+                                >
+                                    <div
+                                        aria-hidden="true"
+                                        className="
+                                            mb-5
+                                            flex
+                                            h-12
+                                            w-12
+                                            items-center
+                                            justify-center
+                                            rounded-full
+                                            bg-[#651D32]/10
+                                        "
+                                    >
+                                        <Icon
+                                            size={24}
+                                            strokeWidth={1.7}
+                                            className="text-[#651D32]"
+                                        />
+                                    </div>
+
+                                    <h4
+                                        className="
+                                            mb-3
+                                            text-sm
+                                            font-bold
+                                            uppercase
+                                            tracking-[0.12em]
+                                            text-[#651D32]
+                                            sm:text-base
+                                        "
+                                    >
+                                        {value.name}
+                                    </h4>
+
+                                    <p
+                                        className="
+                                            font-title
+                                            text-lg
+                                            italic
+                                            leading-relaxed
+                                            text-[#684257]
+                                            sm:text-xl
+                                        "
+                                    >
+                                        {value.description}
+                                    </p>
+
+                                </motion.article>
+                            );
+                        })}
                     </div>
+
+                </div>
+
+                {/* =====================================
+                    SIGNATURE OFFICIELLE WSA
+                ===================================== */}
+
+                <motion.div
+                    {...reveal}
+                    transition={{
+                        duration: 0.8,
+                        delay: 0.1,
+                    }}
+                    className="mt-20 md:mt-28"
+                >
+
+                    <div
+                        className="
+                            relative
+                            mx-auto
+                            max-w-5xl
+                            overflow-hidden
+                            rounded-[28px]
+                            border
+                            border-[#D4AF37]/25
+                            bg-gradient-to-br
+                            from-[#651D32]
+                            via-[#750D28]
+                            to-[#35101F]
+                            px-6
+                            py-12
+                            text-center
+                            shadow-[0_25px_70px_rgba(101,29,50,0.20)]
+                            sm:px-12
+                            md:py-16
+                        "
+                    >
+
+                        {/* LUMIÈRE DÉCORATIVE */}
+
+                        <div
+                            aria-hidden="true"
+                            className="
+                                pointer-events-none
+                                absolute
+                                -right-20
+                                -top-20
+                                h-64
+                                w-64
+                                rounded-full
+                                bg-[#D4AF37]/15
+                                blur-[80px]
+                            "
+                        />
+
+                        <div className="relative z-10">
+
+                            <p
+                                className="
+                                    mb-7
+                                    text-xs
+                                    font-semibold
+                                    uppercase
+                                    tracking-[0.3em]
+                                    text-[#E8D5A3]
+                                    sm:text-sm
+                                "
+                            >
+                                SIGNATURE WSA
+                            </p>
+
+                            <div
+                                aria-hidden="true"
+                                className="
+                                    mx-auto
+                                    mb-7
+                                    h-px
+                                    w-20
+                                    bg-[#D4AF37]
+                                "
+                            />
+
+                            <p
+                                className="
+                                    font-title
+                                    mx-auto
+                                    max-w-3xl
+                                    text-2xl
+                                    italic
+                                    leading-[1.6]
+                                    text-[#F8F3EA]
+                                    sm:text-3xl
+                                    md:text-4xl
+                                "
+                            >
+                                L&apos;art de connaître, de comprendre
+                                et de valoriser le vin et les spiritueux.
+                            </p>
+
+                            <div
+                                aria-hidden="true"
+                                className="
+                                    mx-auto
+                                    mt-9
+                                    h-px
+                                    w-20
+                                    bg-[#D4AF37]
+                                "
+                            />
+
+                        </div>
+                    </div>
+
                 </motion.div>
+
             </div>
         </section>
     );

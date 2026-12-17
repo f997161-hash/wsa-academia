@@ -1,115 +1,510 @@
-
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 
 export default function Hero() {
+    const shouldReduceMotion = useReducedMotion();
+
     const whatsappMessage = encodeURIComponent(
         "Bonjour WSA Academia 🍷,\n\nJe souhaite obtenir davantage d'informations concernant vos formations.\n\nMerci."
     );
 
+    const whatsappUrl =
+        `https://wa.me/237677596991?text=${whatsappMessage}`;
+
     return (
-        <section id="home" className="relative min-h-screen overflow-hidden">
+        <section
+            id="home"
+            className="
+                relative
+                isolate
+                min-h-screen
+                min-h-[100svh]
+                overflow-hidden
+                bg-[var(--wine-dark)]
+                text-[var(--ivory)]
+            "
+        >
+            {/* =====================================
+                IMAGE PRINCIPALE
+            ===================================== */}
 
-            <Image
-                src="/images/hero-bg.jpg"
-                alt="WSA Background"
-                fill
-                priority
-                className="object-cover scale-105"
+            <div className="absolute inset-0 -z-20">
+
+                <Image
+                    src="/images/hero-bg.jpg"
+                    alt="Univers de Wines & Spirits Academia"
+                    fill
+                    priority
+                    sizes="100vw"
+                    className="
+                        object-cover
+                        object-center
+                        brightness-[0.8]
+                        saturate-[0.9]
+                    "
+                />
+
+            </div>
+
+            {/* =====================================
+                DÉGRADÉS CINÉMATOGRAPHIQUES
+            ===================================== */}
+
+            <div
+                className="
+                    absolute
+                    inset-0
+                    -z-10
+                    bg-gradient-to-r
+                    from-[#210D18]/95
+                    via-[#35101F]/85
+                    to-[#432438]/35
+                "
             />
 
-            <div className="absolute inset-0 bg-black/75" />
+            <div
+                className="
+                    absolute
+                    inset-0
+                    -z-10
+                    bg-gradient-to-t
+                    from-[#210D18]/80
+                    via-transparent
+                    to-[#210D18]/30
+                "
+            />
 
-            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/50 to-transparent" />
+            {/* =====================================
+                LUMIÈRE CHAMPAGNE
+            ===================================== */}
 
-            {/* Lumières dorées animées */}
             <motion.div
-                animate={{
-                    scale: [1, 1.15, 1],
-                    opacity: [0.3, 0.6, 0.3],
-                }}
+                aria-hidden="true"
+                animate={
+                    shouldReduceMotion
+                        ? undefined
+                        : {
+                            scale: [1, 1.12, 1],
+                            opacity: [0.2, 0.4, 0.2],
+                        }
+                }
                 transition={{
-                    duration: 8,
+                    duration: 9,
                     repeat: Infinity,
+                    ease: "easeInOut",
                 }}
-                className="absolute -top-40 -left-40 w-[300px] h-[300px] md:w-[550px] md:h-[550px] rounded-full bg-[#D4AF37]/20 blur-[130px]"
+                className="
+                    absolute
+                    -top-32
+                    -left-32
+                    -z-10
+                    h-[300px]
+                    w-[300px]
+                    md:h-[550px]
+                    md:w-[550px]
+                    rounded-full
+                    bg-[var(--gold-champagne)]/15
+                    blur-[100px]
+                    md:blur-[130px]
+                    pointer-events-none
+                "
             />
+
+            {/* =====================================
+                LUMIÈRE BORDEAUX
+            ===================================== */}
 
             <motion.div
-                animate={{
-                    scale: [1.2, 1, 1.2],
-                    opacity: [0.5, 0.2, 0.5],
-                }}
+                aria-hidden="true"
+                animate={
+                    shouldReduceMotion
+                        ? undefined
+                        : {
+                            scale: [1.15, 1, 1.15],
+                            opacity: [0.35, 0.55, 0.35],
+                        }
+                }
                 transition={{
-                    duration: 10,
+                    duration: 11,
                     repeat: Infinity,
+                    ease: "easeInOut",
                 }}
-                className="absolute -bottom-40 -right-40 w-[300px] h-[300px] md:w-[550px] md:h-[550px] rounded-full bg-[#D4AF37]/20 blur-[130px]"
+                className="
+                    absolute
+                    -bottom-40
+                    -right-32
+                    -z-10
+                    h-[350px]
+                    w-[350px]
+                    md:h-[600px]
+                    md:w-[600px]
+                    rounded-full
+                    bg-[var(--wine-light)]/30
+                    blur-[110px]
+                    md:blur-[140px]
+                    pointer-events-none
+                "
             />
 
-            {/* Contenu principal */}
-            <div className="relative z-10 min-h-screen flex items-center pt-32 md:pt-20 pb-10">
+            {/* =====================================
+                CONTENU PRINCIPAL
+            ===================================== */}
 
-                <div className="max-w-7xl mx-auto px-6 md:px-8 w-full">
+            <div
+                className="
+                    relative
+                    z-10
+                    mx-auto
+                    flex
+                    min-h-screen
+                    min-h-[100svh]
+                    w-full
+                    max-w-7xl
+                    items-center
+                    px-5
+                    pt-32
+                    pb-16
+                    sm:px-8
+                    md:pt-36
+                    md:pb-24
+                    lg:px-12
+                "
+            >
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 40 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1 }}
-                        className="max-w-2xl"
+                <motion.div
+                    initial={
+                        shouldReduceMotion
+                            ? false
+                            : { opacity: 0, y: 35 }
+                    }
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                        duration: 0.9,
+                        ease: "easeOut",
+                    }}
+                    className="w-full max-w-3xl"
+                >
+
+                    {/* =====================================
+                        LABEL SUPÉRIEUR
+                    ===================================== */}
+
+                    <div
+                        className="
+                            mb-7
+                            flex
+                            flex-wrap
+                            items-center
+                            gap-3
+                        "
                     >
 
-                        <h1 className="font-title text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight font-semibold">
+                        <span
+                            className="
+                                h-[2px]
+                                w-9
+                                bg-[var(--gold-champagne)]
+                                sm:w-12
+                            "
+                        />
 
-                            <span className="block text-white">
-                                WINES & SPIRITS
-                            </span>
+                        <span
+                            className="
+                                text-[10px]
+                                font-semibold
+                                uppercase
+                                tracking-[0.16em]
+                                text-[var(--gold-champagne)]
+                                sm:text-xs
+                                sm:tracking-[0.25em]
+                            "
+                        >
+                            L&apos;art du vin et des spiritueux
+                        </span>
 
-                            <span className="block gold-text mt-2">
-                                ACADEMIA
-                            </span>
+                    </div>
 
-                        </h1>
+                    {/* =====================================
+                        TITRE PRINCIPAL
+                    ===================================== */}
 
-                        <p className="mt-6 text-[#D4AF37] uppercase tracking-[0.20em] text-xs sm:text-sm">
-                            DOUALA • AFRIQUE CENTRALE • STANDARDS INTERNATIONAUX
+                    <h1
+                        className="
+                            font-title
+                            text-[clamp(2.5rem,7.5vw,6rem)]
+                            font-semibold
+                            leading-[1.08]
+                            tracking-[-0.025em]
+                        "
+                    >
+
+                        <span
+                            className="
+                                block
+                                text-[var(--ivory)]
+                            "
+                        >
+                            WINES &amp;
+                        </span>
+
+                        <span
+                            className="
+                                block
+                                text-[var(--ivory)]
+                            "
+                        >
+                            SPIRITS
+                        </span>
+
+                        <span
+                            className="
+                                gold-gradient
+                                mt-2
+                                block
+                            "
+                        >
+                            ACADEMIA
+                        </span>
+
+                    </h1>
+
+                    {/* =====================================
+                        SIGNATURE GÉOGRAPHIQUE
+                    ===================================== */}
+
+                    <div
+                        className="
+                            mt-7
+                            flex
+                            flex-wrap
+                            items-center
+                            gap-x-3
+                            gap-y-2
+                            text-[10px]
+                            font-semibold
+                            uppercase
+                            tracking-[0.12em]
+                            text-[var(--gold-champagne)]
+                            sm:text-xs
+                            sm:tracking-[0.2em]
+                        "
+                    >
+
+                        <span>DOUALA</span>
+
+                        <span
+                            className="
+                                h-1
+                                w-1
+                                rounded-full
+                                bg-[var(--copper-light)]
+                            "
+                        />
+
+                        <span>AFRIQUE CENTRALE</span>
+
+                        <span
+                            className="
+                                h-1
+                                w-1
+                                rounded-full
+                                bg-[var(--copper-light)]
+                            "
+                        />
+
+                        <span>STANDARDS INTERNATIONAUX</span>
+
+                    </div>
+
+                    {/* =====================================
+                        TEXTE DE PRÉSENTATION
+                    ===================================== */}
+
+                    <p
+                        className="
+                            mt-8
+                            max-w-2xl
+                            text-base
+                            leading-relaxed
+                            text-[#F1E8DB]
+                            sm:text-lg
+                            md:text-xl
+                            md:leading-[1.8]
+                        "
+                    >
+                        La première académie de sommellerie
+                        à vocation sous-régionale dédiée à
+                        l&apos;excellence des métiers du vin,
+                        des spiritueux et du service professionnel.
+                    </p>
+
+                    {/* =====================================
+                        SÉPARATEUR
+                    ===================================== */}
+
+                    <div
+                        aria-hidden="true"
+                        className="
+                            mt-8
+                            h-px
+                            w-24
+                            bg-gradient-to-r
+                            from-[var(--gold-champagne)]
+                            to-transparent
+                        "
+                    />
+
+                    {/* =====================================
+                        BOUTONS
+                    ===================================== */}
+
+                    <div
+                        className="
+                            mt-10
+                            flex
+                            w-full
+                            max-w-xl
+                            flex-col
+                            gap-4
+                            sm:flex-row
+                        "
+                    >
+
+                        {/* FORMATIONS */}
+
+                        <motion.a
+                            href="#programs"
+                            whileHover={
+                                shouldReduceMotion
+                                    ? undefined
+                                    : { y: -3 }
+                            }
+                            whileTap={
+                                shouldReduceMotion
+                                    ? undefined
+                                    : { scale: 0.98 }
+                            }
+                            className="
+                                inline-flex
+                                min-h-14
+                                flex-1
+                                items-center
+                                justify-center
+                                rounded-full
+                                border
+                                border-[var(--gold-champagne)]
+                                bg-[var(--gold-champagne)]
+                                px-6
+                                py-4
+                                text-center
+                                text-sm
+                                font-bold
+                                text-[var(--wine-dark)]
+                                transition-colors
+                                duration-300
+                                hover:border-[var(--gold-light)]
+                                hover:bg-[var(--gold-light)]
+                                focus-visible:outline
+                                focus-visible:outline-2
+                                focus-visible:outline-offset-4
+                                focus-visible:outline-[var(--gold-light)]
+                                sm:text-base
+                            "
+                        >
+                            Découvrir les formations
+                        </motion.a>
+
+                        {/* CONTACT WHATSAPP */}
+
+                        <motion.a
+                            href={whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            whileHover={
+                                shouldReduceMotion
+                                    ? undefined
+                                    : { y: -3 }
+                            }
+                            whileTap={
+                                shouldReduceMotion
+                                    ? undefined
+                                    : { scale: 0.98 }
+                            }
+                            className="
+                                inline-flex
+                                min-h-14
+                                flex-1
+                                items-center
+                                justify-center
+                                rounded-full
+                                border
+                                border-[var(--gold-champagne)]/70
+                                bg-[var(--wine-dark)]/35
+                                px-6
+                                py-4
+                                text-center
+                                text-sm
+                                font-semibold
+                                text-[var(--gold-champagne)]
+                                backdrop-blur-md
+                                transition-colors
+                                duration-300
+                                hover:bg-[var(--gold-champagne)]
+                                hover:text-[var(--wine-dark)]
+                                focus-visible:outline
+                                focus-visible:outline-2
+                                focus-visible:outline-offset-4
+                                focus-visible:outline-[var(--gold-light)]
+                                sm:text-base
+                            "
+                        >
+                            Nous contacter
+                        </motion.a>
+
+                    </div>
+
+                    {/* =====================================
+                        SIGNATURE INFÉRIEURE
+                    ===================================== */}
+
+                    <div
+                        className="
+                            mt-12
+                            flex
+                            items-center
+                            gap-3
+                            opacity-80
+                        "
+                    >
+
+                        <span
+                            className="
+                                h-px
+                                w-7
+                                bg-[var(--copper-light)]
+                            "
+                        />
+
+                        <p
+                            className="
+                                text-[10px]
+                                uppercase
+                                tracking-[0.2em]
+                                text-[var(--cream)]
+                                sm:text-xs
+                            "
+                        >
+                            Excellence • Transmission • Passion
                         </p>
 
-                        <p className="mt-8 text-base md:text-xl text-gray-300 leading-relaxed max-w-2xl">
-                            La première académie de sommellerie à vocation
-                            sous-régionale dédiée à l'excellence des métiers
-                            du vin, des spiritueux et du service professionnel.
-                        </p>
+                    </div>
 
-                        {/* Boutons */}
-                        <div className="flex flex-col gap-4 mt-12 max-w-lg sm:flex-row">
+                </motion.div>
 
-                            <a
-                                href="#programs"
-                                className="flex-1 text-center bg-[#D4AF37] text-black px-8 py-4 rounded-full font-bold transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(212,175,55,0.40)]"
-                            >
-                                Découvrir les formations
-                            </a>
+            </div>
 
-                            <a
-                                href={`https://wa.me/237677596991?text=${whatsappMessage}`}
-    target="_blank"
-rel="noopener noreferrer"
-className="flex-1 text-center border border-[#D4AF37] text-[#D4AF37] px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:bg-[#D4AF37] hover:text-black hover:scale-105"
-    >
-    Nous contacter
-</a>
-
-</div>
-
-</motion.div>
-
-</div>
-
-</div>
-
-</section>
-);
+        </section>
+    );
 }
