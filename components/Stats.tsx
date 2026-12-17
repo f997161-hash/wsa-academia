@@ -1,37 +1,31 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+
 import {
     FaGraduationCap,
     FaHandshake,
-    FaGlobeAfrica,
-    FaWineGlassAlt,
+    FaBuilding,
 } from "react-icons/fa";
 
-const pillars = [
+const statistics = [
     {
         icon: FaGraduationCap,
-        title: "Une académie naissante",
-        description:
-            "Une nouvelle structure qui construit progressivement son identité, ses programmes et son positionnement dans l'univers des vins et spiritueux.",
-    },
-    {
-        icon: FaWineGlassAlt,
-        title: "La transmission du savoir",
-        description:
-            "Partager les connaissances, développer les compétences et promouvoir une meilleure compréhension des vins et spiritueux.",
+        value: "~5",
+        label: "Professionnels formés",
+        description: "Des compétences développées dans l'univers des vins et spiritueux.",
     },
     {
         icon: FaHandshake,
-        title: "Une expertise professionnelle",
-        description:
-            "Placer les exigences du métier, la qualité de l'apprentissage et les standards professionnels au cœur de notre démarche.",
+        value: "~5",
+        label: "Personnes accompagnées",
+        description: "Un accompagnement orienté vers le développement professionnel.",
     },
     {
-        icon: FaGlobeAfrica,
-        title: "Une ambition sous-régionale",
-        description:
-            "Développer progressivement une académie de référence et contribuer à la valorisation des métiers du secteur en Afrique centrale.",
+        icon: FaBuilding,
+        value: "2",
+        label: "Entreprises accompagnées",
+        description: "Des collaborations au service du développement des équipes.",
     },
 ];
 
@@ -42,172 +36,86 @@ export default function Stats() {
         <section
             id="stats"
             aria-labelledby="stats-title"
-            className="relative isolate overflow-hidden bg-[#080808] px-5 py-24 sm:px-8 md:py-32"
+            className="relative overflow-hidden bg-[#080808] px-5 py-16 sm:px-8 md:py-24"
         >
-            {/* DÉCORATIONS */}
-
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-[#D4AF37]/10 blur-[130px]"
-            />
-
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-40 right-0 h-96 w-96 rounded-full bg-[#D4AF37]/5 blur-[130px]"
-            />
-
-            <div className="relative mx-auto max-w-7xl">
+            <div className="mx-auto max-w-6xl">
 
                 {/* EN-TÊTE */}
-
                 <motion.div
-                    initial={
-                        shouldReduceMotion
-                            ? false
-                            : { opacity: 0, y: 30 }
-                    }
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
-                    className="mx-auto mb-20 max-w-4xl text-center"
+                    transition={{ duration: 0.7 }}
+                    className="mx-auto mb-14 max-w-3xl text-center md:mb-20"
                 >
-                    <div className="mb-7 flex items-center justify-center gap-4">
-                        <span className="h-px w-12 bg-[#D4AF37]" />
-
-                        <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#D4AF37] sm:text-sm">
-                            Notre impact
-                        </p>
-
-                        <span className="h-px w-12 bg-[#D4AF37]" />
-                    </div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#D4AF37] sm:text-sm">
+                        Notre impact
+                    </p>
 
                     <h2
                         id="stats-title"
-                        className="font-title text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-7xl"
+                        className="mt-5 font-title text-3xl font-semibold text-white sm:text-4xl md:text-5xl"
                     >
-                        Une vision ambitieuse,
-                        <span className="mt-3 block text-[#D4AF37]">
-                            une croissance progressive.
-                        </span>
+                        WSA <span className="text-[#D4AF37]">EN CHIFFRES</span>
                     </h2>
 
-                    <div className="mx-auto mt-9 h-[2px] w-24 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
+                    <div className="mx-auto mt-6 h-px w-16 bg-[#D4AF37]/70" />
 
-                    <p className="mx-auto mt-9 max-w-3xl text-base leading-relaxed text-gray-400 sm:text-lg md:text-xl">
-                        WSA ACADEMIA est une jeune structure en plein
-                        développement. Notre histoire commence avec une
-                        ambition claire : transmettre les savoirs,
-                        valoriser les métiers des vins et spiritueux
-                        et construire progressivement une académie
-                        tournée vers l'excellence.
+                    <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-gray-400 sm:text-base">
+                        Des premiers résultats qui témoignent de notre engagement
+                        dans la formation, l'accompagnement et le développement
+                        des compétences professionnelles.
                     </p>
                 </motion.div>
 
-                {/* AXES DE DÉVELOPPEMENT */}
+                {/* INDICATEURS */}
+                <div className="grid grid-cols-1 divide-y divide-[#D4AF37]/25 md:grid-cols-3 md:divide-x md:divide-y-0">
 
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-
-                    {pillars.map((item, index) => {
+                    {statistics.map((item, index) => {
                         const Icon = item.icon;
 
                         return (
                             <motion.article
-                                key={item.title}
+                                key={item.label}
                                 initial={
                                     shouldReduceMotion
                                         ? false
-                                        : {
-                                            opacity: 0,
-                                            y: 35,
-                                        }
+                                        : { opacity: 0, y: 25 }
                                 }
-                                whileInView={{
-                                    opacity: 1,
-                                    y: 0,
-                                }}
-                                viewport={{
-                                    once: true,
-                                    amount: 0.2,
-                                }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
                                 transition={{
-                                    duration: 0.7,
-                                    delay: shouldReduceMotion
-                                        ? 0
-                                        : index * 0.12,
+                                    duration: 0.6,
+                                    delay: shouldReduceMotion ? 0 : index * 0.12,
                                 }}
-                                whileHover={
-                                    shouldReduceMotion
-                                        ? undefined
-                                        : { y: -8 }
-                                }
-                                className="group relative flex min-h-[340px] flex-col items-center justify-center overflow-hidden rounded-3xl border border-[#D4AF37]/20 bg-gradient-to-br from-[#191919] to-[#0D0D0D] px-7 py-12 text-center transition-all duration-500 hover:border-[#D4AF37]/60 hover:shadow-[0_15px_50px_rgba(212,175,55,0.08)]"
+                                className="flex flex-col items-center px-5 py-9 text-center md:px-7 md:py-5"
                             >
-
-                                {/* LUMIÈRE */}
-
-                                <div
+                                <Icon
+                                    className="mb-5 text-2xl text-[#D4AF37]"
                                     aria-hidden="true"
-                                    className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-[#D4AF37]/5 blur-3xl transition-all duration-500 group-hover:bg-[#D4AF37]/15"
                                 />
 
-                                {/* ICÔNE */}
-
-                                <div className="relative z-10 mb-8 flex h-20 w-20 items-center justify-center rounded-2xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 transition-all duration-500 group-hover:bg-[#D4AF37]">
-
-                                    <Icon className="text-3xl text-[#D4AF37] transition-colors duration-500 group-hover:text-black" />
-
-                                </div>
-
-                                {/* TITRE */}
-
-                                <h3 className="relative z-10 mb-5 text-xl font-semibold leading-snug text-white">
-                                    {item.title}
-                                </h3>
-
-                                {/* SÉPARATEUR */}
-
-                                <div className="relative z-10 mb-5 h-[2px] w-12 bg-[#D4AF37] transition-all duration-500 group-hover:w-20" />
-
-                                {/* DESCRIPTION */}
-
-                                <p className="relative z-10 text-sm leading-relaxed text-gray-400">
-                                    {item.description}
+                                <p className="font-title text-5xl font-semibold text-[#D4AF37] sm:text-6xl">
+                                    {item.value}
                                 </p>
 
+                                <h3 className="mt-4 text-base font-semibold text-white sm:text-lg">
+                                    {item.label}
+                                </h3>
+
+                                <p className="mt-3 max-w-xs text-sm leading-relaxed text-gray-400">
+                                    {item.description}
+                                </p>
                             </motion.article>
                         );
                     })}
 
                 </div>
 
-                {/* SIGNATURE */}
-
-                <motion.div
-                    initial={
-                        shouldReduceMotion
-                            ? false
-                            : { opacity: 0, y: 20 }
-                    }
-                    whileInView={{
-                        opacity: 1,
-                        y: 0,
-                    }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
-                    className="mx-auto mt-20 max-w-3xl text-center"
-                >
-                    <div className="mx-auto mb-8 h-px w-20 bg-[#D4AF37]/50" />
-
-                    <p className="font-title text-xl italic leading-relaxed text-[#D4AF37] sm:text-2xl">
-                        Chaque grande institution commence
-                        par une vision, un engagement
-                        et la volonté de construire.
-                    </p>
-
-                    <p className="mt-5 text-xs font-semibold uppercase tracking-[0.35em] text-gray-500">
-                        WSA — Wines & Spirits Academia
-                    </p>
-                </motion.div>
+                {/* NOTE */}
+                <p className="mt-12 text-center text-xs italic text-gray-500">
+                    Chiffres indicatifs reflétant les premières réalisations de WSA Academia.
+                </p>
 
             </div>
         </section>

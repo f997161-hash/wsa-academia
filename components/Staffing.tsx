@@ -3,232 +3,152 @@
 import { motion } from "framer-motion";
 import {
     UserCheck,
-    Wine,
-    Martini,
-    Users,
-    Briefcase,
     ShieldCheck,
     ArrowRight,
 } from "lucide-react";
-
-const profiles = [
-    {
-        icon: Wine,
-        title: "Sommeliers",
-        description:
-            "Professionnels qualifiés pour événements, restaurants, hôtels et dégustations privées.",
-    },
-    {
-        icon: Martini,
-        title: "Barmen & Mixologues",
-        description:
-            "Experts en cocktails, service de bar et animation premium d'événements.",
-    },
-    {
-        icon: Users,
-        title: "Serveurs Professionnels",
-        description:
-            "Personnel formé aux standards élevés de l'hospitalité et du service.",
-    },
-    {
-        icon: Briefcase,
-        title: "Responsables de Salle",
-        description:
-            "Encadrement d'équipes, coordination opérationnelle et excellence du service.",
-    },
-];
 
 export default function Staffing() {
     return (
         <section
             id="staffing"
-            className="relative overflow-hidden bg-gradient-to-b from-[#0F0F0F] to-black py-28"
+            className="relative bg-black py-20 md:py-28 overflow-hidden"
         >
-            {/* Effets lumineux */}
-            <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute top-20 left-10 w-96 h-96 rounded-full bg-[#B8860B]/10 blur-3xl" />
+            <div className="max-w-7xl mx-auto px-5 md:px-10 lg:px-12">
 
-                <div className="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-yellow-500/5 blur-3xl" />
-            </div>
+                {/* EN-TÊTE */}
 
-            <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
-
-                {/* Header */}
                 <motion.div
-                    initial={{ opacity: 0, y: 35 }}
+                    initial={{ opacity: 0, y: 25 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: .7 }}
-                    className="text-center"
+                    transition={{ duration: 0.7 }}
+                    className="max-w-3xl mb-12 md:mb-16"
                 >
-          <span className="uppercase tracking-[0.4em] text-[#B8860B] font-semibold">
-            Solutions Professionnelles
-          </span>
+                    <span className="text-[#D4AF37] text-xs md:text-sm font-semibold uppercase tracking-[0.25em]">
+                        Solutions professionnelles
+                    </span>
 
-                    <h2 className="mt-5 text-4xl md:text-5xl lg:text-6xl font-bold text-white">
-                        Mise à disposition du personnel
+                    <h2 className="mt-4 text-3xl md:text-5xl font-bold text-white leading-tight">
+                        Mise à disposition
+                        <span className="block text-[#D4AF37]">
+                            du personnel
+                        </span>
                     </h2>
 
-                    <p className="max-w-3xl mx-auto mt-8 text-lg text-gray-400 leading-relaxed">
-                        WSA Cameroun accompagne les hôtels, restaurants, entreprises et
-                        organisateurs d'événements en mettant à disposition des talents
-                        formés aux standards modernes de l'accueil, du service et de
-                        l'excellence opérationnelle.
+                    <p className="mt-5 text-gray-400 text-base md:text-lg leading-relaxed">
+                        WSA Cameroun accompagne les hôtels, restaurants,
+                        entreprises et organisateurs d'événements en mettant
+                        à disposition des professionnels qualifiés dans
+                        les métiers de l'hospitalité et du service.
                     </p>
                 </motion.div>
 
-                {/* Bloc principal */}
-                <div className="grid lg:grid-cols-2 gap-12 mt-20 items-center">
+
+                {/* CONTENU PRINCIPAL */}
+
+                <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+
+                    {/* IMAGE */}
 
                     <motion.div
-                        initial={{ opacity: 0, x: -40 }}
+                        initial={{ opacity: 0, x: -30 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: .8 }}
+                        transition={{ duration: 0.8 }}
+                        className="relative"
                     >
-                        <div className="relative rounded-[36px] overflow-hidden h-[580px]">
+                        <div className="relative h-[300px] sm:h-[400px] lg:h-[490px] overflow-hidden rounded-2xl border border-white/10">
 
                             <img
                                 src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1600&auto=format&fit=crop"
-                                alt="Personnel WSA"
+                                alt="Service professionnel en restauration"
                                 className="w-full h-full object-cover"
                             />
 
-                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
 
-                            <div className="absolute bottom-10 left-10 right-10">
-                                <div className="inline-flex items-center gap-3 px-5 py-3 rounded-full bg-[#D4AF37] text-black font-semibold">
-                                    <UserCheck size={18} />
-                                    Personnel Qualifié
+                            <div className="absolute bottom-6 left-6 md:bottom-9 md:left-9">
+
+                                <div className="flex items-center gap-2 text-[#D4AF37] text-sm font-semibold">
+                                    <UserCheck size={19} />
+                                    Excellence professionnelle
                                 </div>
 
-                                <h3 className="mt-6 text-3xl md:text-4xl font-bold text-white">
-                                    Des professionnels prêts à intervenir
+                                <h3 className="mt-3 text-2xl md:text-3xl font-bold text-white">
+                                    Des talents au service de vos exigences.
                                 </h3>
-                            </div>
 
+                            </div>
                         </div>
                     </motion.div>
+
+
+                    {/* INFORMATIONS */}
 
                     <motion.div
-                        initial={{ opacity: 0, x: 40 }}
+                        initial={{ opacity: 0, x: 30 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: .8 }}
+                        transition={{ duration: 0.8 }}
                     >
-                        <h3 className="text-3xl md:text-4xl font-bold text-white">
-                            Recruter en toute confiance
+
+                        <h3 className="text-2xl md:text-3xl font-bold text-white">
+                            Le bon profil pour chaque besoin.
                         </h3>
 
-                        <p className="mt-6 text-gray-400 leading-relaxed text-lg">
-                            Nos candidats sont sélectionnés selon leur savoir-faire,
-                            leur professionnalisme et leur capacité à représenter
-                            l'excellence du service dans différents environnements.
+                        <p className="mt-5 text-gray-400 leading-relaxed text-base md:text-lg">
+                            Nous mettons notre expertise au service des
+                            établissements et des organisateurs qui recherchent
+                            des collaborateurs compétents, sérieux et
+                            parfaitement adaptés à leurs activités.
                         </p>
 
-                        <div className="mt-10 space-y-5">
 
-                            <div className="flex gap-4">
-                                <ShieldCheck className="text-[#B8860B]" />
-                                <p className="text-gray-300">
-                                    Personnel formé selon les standards WSA.
-                                </p>
-                            </div>
+                        {/* POINTS FORTS */}
 
-                            <div className="flex gap-4">
-                                <ShieldCheck className="text-[#B8860B]" />
-                                <p className="text-gray-300">
-                                    Disponible pour événements ponctuels ou missions longues.
-                                </p>
-                            </div>
+                        <div className="mt-8 space-y-6">
 
-                            <div className="flex gap-4">
-                                <ShieldCheck className="text-[#B8860B]" />
-                                <p className="text-gray-300">
-                                    Sélection adaptée à chaque besoin.
-                                </p>
-                            </div>
+                            {[
+                                "Des professionnels sélectionnés avec rigueur.",
+                                "Des compétences adaptées aux métiers de l'hospitalité.",
+                                "Des interventions pour événements et missions professionnelles.",
+                                "Un accompagnement adapté aux besoins de chaque établissement."
+                            ].map((item, index) => (
 
-                            <div className="flex gap-4">
-                                <ShieldCheck className="text-[#B8860B]" />
-                                <p className="text-gray-300">
-                                    Accompagnement professionnel personnalisé.
-                                </p>
-                            </div>
+                                <div
+                                    key={index}
+                                    className="flex items-start gap-4"
+                                >
+                                    <ShieldCheck
+                                        size={21}
+                                        className="text-[#D4AF37] shrink-0 mt-1"
+                                    />
+
+                                    <p className="text-gray-300 text-sm md:text-base leading-relaxed">
+                                        {item}
+                                    </p>
+                                </div>
+
+                            ))}
 
                         </div>
 
-                        <button className="mt-10 flex items-center gap-3 px-8 py-4 rounded-full bg-[#B8860B] text-black font-semibold hover:bg-[#D4AF37] transition-all duration-300">
+
+                        {/* CONTACT */}
+
+                        <a
+                            href="https://wa.me/237677596991"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-3 mt-10 px-7 py-4 bg-[#D4AF37] text-black font-semibold rounded-lg hover:bg-[#E7C65A] transition-all duration-300"
+                        >
                             Demander un profil
-                            <ArrowRight size={18} />
-                        </button>
+                            <ArrowRight size={19} />
+                        </a>
+
                     </motion.div>
 
                 </div>
-
-                {/* Profils */}
-                <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8 mt-24">
-
-                    {profiles.map((profile, index) => {
-                        const Icon = profile.icon;
-
-                        return (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 35 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{
-                                    duration: .6,
-                                    delay: index * 0.08,
-                                }}
-                                whileHover={{
-                                    y: -12,
-                                }}
-                                className="rounded-[32px] bg-[#121212] border border-[#222] p-8"
-                            >
-                                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#B8860B] to-[#D4AF37] flex items-center justify-center mb-6">
-                                    <Icon className="text-black" />
-                                </div>
-
-                                <h3 className="text-2xl font-bold text-white">
-                                    {profile.title}
-                                </h3>
-
-                                <p className="mt-4 text-gray-400 leading-relaxed">
-                                    {profile.description}
-                                </p>
-                            </motion.div>
-                        );
-                    })}
-
-                </div>
-
-                {/* CTA final */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1 }}
-                    className="mt-24"
-                >
-                    <div className="rounded-[40px] border border-[#B8860B]/20 bg-gradient-to-r from-[#111111] to-[#1A1A1A] p-14 text-center">
-
-                        <h3 className="text-3xl md:text-4xl font-bold text-white">
-                            Besoin d'un personnel qualifié ?
-                        </h3>
-
-                        <p className="max-w-2xl mx-auto mt-6 text-gray-400">
-                            Nous identifions les profils adaptés à votre établissement,
-                            votre événement ou vos besoins opérationnels.
-                        </p>
-
-                        <button className="mt-8 px-8 py-4 rounded-full bg-[#D4AF37] text-black font-semibold hover:scale-105 transition-all">
-                            Nous contacter
-                        </button>
-
-                    </div>
-                </motion.div>
 
             </div>
         </section>
