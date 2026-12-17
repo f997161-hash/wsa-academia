@@ -1,31 +1,58 @@
 "use client";
 
 import { motion } from "framer-motion";
+
 import {
     Calendar,
     Camera,
     Video,
     ArrowRight,
+    Images,
+    Wine,
 } from "lucide-react";
 
 const featuredEvents = [
     {
-        category: "Masterclass",
-        title: "Découverte des Grands Vins",
-        image:
-            "https://images.unsplash.com/photo-1516594798947-e65505dbb29d?q=80&w=1600&auto=format&fit=crop",
+        category: "Rencontre professionnelle",
+        title: "Des rencontres au cœur de WSA",
+        description:
+            "Des échanges professionnels qui contribuent à construire l'univers de Wines & Spirits Academia.",
+        image: "/images/actualites/rencontre-professionnelle.webp",
     },
     {
-        category: "Évènement",
-        title: "Soirée Dégustation Premium",
-        image:
-            "https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1600&auto=format&fit=crop",
+        category: "Présentation pédagogique",
+        title: "La transmission du savoir",
+        description:
+            "Des moments de présentation et de partage autour de la culture des vins et spiritueux.",
+        image: "/images/actualites/presentation-formation.webp",
     },
     {
-        category: "Formation",
-        title: "Excellence du Service",
-        image:
-            "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1600&auto=format&fit=crop",
+        category: "Préparation",
+        title: "Le travail en amont",
+        description:
+            "La préparation et la réflexion font partie intégrante de toute démarche de formation.",
+        image: "/images/actualites/preparation-atelier.webp",
+    },
+    {
+        category: "Dégustation",
+        title: "À la découverte des vins",
+        description:
+            "Des expériences de dégustation et de découverte au cœur de l'univers WSA.",
+        image: "/images/actualites/degustation-professionnelle.webp",
+    },
+    {
+        category: "Communauté",
+        title: "Les rencontres WSA",
+        description:
+            "Des moments de convivialité et de partage avec les acteurs de notre environnement professionnel.",
+        image: "/images/actualites/equipe-et-participants.webp",
+    },
+    {
+        category: "Vie institutionnelle",
+        title: "WSA en action",
+        description:
+            "Retour en images sur les rencontres et les initiatives qui accompagnent le développement de l'académie.",
+        image: "/images/actualites/rencontre-wsa.jpg",
     },
 ];
 
@@ -33,181 +60,360 @@ export default function Events() {
     return (
         <section
             id="actualites"
-            className="relative py-28 bg-[#F5F1EA] overflow-hidden"
+            className="relative overflow-hidden bg-[#080808] py-28"
         >
-            {/* effets */}
-            <div className="absolute inset-0">
-                <div className="absolute top-10 left-0 w-[450px] h-[450px] bg-[#D4AF37]/10 rounded-full blur-3xl" />
 
-                <div className="absolute bottom-0 right-0 w-[350px] h-[350px] bg-yellow-200/20 rounded-full blur-3xl" />
+            {/* DECORATION */}
+
+            <div className="absolute inset-0 pointer-events-none">
+
+                <div className="absolute -top-20 left-0 h-[450px] w-[450px] rounded-full bg-[#D4AF37]/10 blur-[140px]" />
+
+                <div className="absolute bottom-0 right-0 h-[400px] w-[400px] rounded-full bg-[#D4AF37]/5 blur-[130px]" />
+
             </div>
 
-            <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
+            <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
 
-                {/* titre */}
+                {/* HEADER */}
+
                 <motion.div
                     initial={{ opacity: 0, y: 35 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: .7 }}
-                    className="text-center"
+                    transition={{ duration: 0.8 }}
+                    className="mx-auto max-w-4xl text-center"
                 >
-          <span className="uppercase tracking-[0.4em] text-[#B8860B] font-semibold">
-            Actualités & Média
-          </span>
 
-                    <h2 className="mt-5 text-4xl md:text-5xl lg:text-6xl font-bold text-[#111111]">
-                        La vie de WSA Cameroun
+                    <div className="flex items-center justify-center gap-4">
+
+                        <span className="h-px w-12 bg-[#D4AF37]" />
+
+                        <span className="text-sm font-semibold uppercase tracking-[0.4em] text-[#D4AF37]">
+                            Actualités & Média
+                        </span>
+
+                        <span className="h-px w-12 bg-[#D4AF37]" />
+
+                    </div>
+
+                    <h2 className="mt-8 text-4xl font-bold text-white md:text-6xl lg:text-7xl">
+
+                        L'histoire de
+
+                        <span className="block mt-3 text-[#D4AF37]">
+                            WSA ACADEMIA
+                        </span>
+
                     </h2>
 
-                    <p className="max-w-3xl mx-auto mt-8 text-gray-600 text-lg leading-relaxed">
-                        Découvrez nos événements, formations, masterclass,
-                        partenariats et moments marquants à travers une sélection
-                        d'images, de vidéos et de reportages.
+                    <p className="mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-gray-400 md:text-xl">
+
+                        Derrière notre ambition, il y a des rencontres,
+                        des échanges, des expériences et des femmes et
+                        des hommes qui participent à la construction
+                        progressive de WSA ACADEMIA.
+
                     </p>
+
                 </motion.div>
 
-                {/* événement vedette */}
+
+                {/* PHOTO PRINCIPALE */}
+
                 <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
+                    transition={{ duration: 0.9 }}
                     className="mt-20"
                 >
-                    <div className="relative overflow-hidden rounded-[40px] h-[650px]">
+
+                    <div className="group relative h-[450px] overflow-hidden rounded-[35px] border border-[#D4AF37]/20 md:h-[650px]">
+
                         <img
-                            src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=2000&auto=format&fit=crop"
-                            alt="Event featured"
-                            className="w-full h-full object-cover"
+                            src="/images/actualites/equipe-et-participants.webp"
+                            alt="Rencontre professionnelle autour de WSA ACADEMIA"
+                            className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
                         />
 
-                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
 
-                        <div className="absolute bottom-0 p-10 md:p-16">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D4AF37] text-black font-semibold">
-                <Calendar size={18} />
-                Événement à la Une
-              </span>
+                        <div className="absolute bottom-0 left-0 max-w-4xl p-8 md:p-16">
 
-                            <h3 className="mt-6 text-4xl md:text-5xl font-bold text-white max-w-3xl">
-                                Une expérience immersive autour du vin, du service et du networking
+                            <div className="inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-5 py-3 font-semibold text-black">
+
+                                <Camera size={18} />
+
+                                Notre histoire en images
+
+                            </div>
+
+                            <h3 className="mt-7 text-3xl font-bold leading-tight text-white md:text-5xl">
+
+                                Construire aujourd'hui
+                                l'académie de demain.
+
                             </h3>
 
-                            <p className="max-w-2xl mt-6 text-white/80">
-                                Cet espace mettra en avant vos événements majeurs,
-                                vidéos récapitulatives, galeries photos et reportages.
+                            <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg">
+
+                                Des rencontres authentiques,
+                                des échanges professionnels et
+                                une ambition commune : faire
+                                grandir la culture des vins
+                                et spiritueux.
+
                             </p>
+
                         </div>
+
                     </div>
+
                 </motion.div>
 
-                {/* statistiques médias */}
-                <div className="grid md:grid-cols-3 gap-8 mt-20">
 
-                    <div className="bg-white rounded-[30px] p-8 shadow-xl">
-                        <Camera className="text-[#B8860B]" size={40} />
+                {/* UNIVERS MEDIA */}
 
-                        <h3 className="text-3xl font-bold text-[#111111] mt-6">
-                            Photos
-                        </h3>
+                <div className="mt-24 grid gap-7 md:grid-cols-3">
 
-                        <p className="text-gray-600 mt-4">
-                            Albums premium de nos événements et formations.
-                        </p>
-                    </div>
+                    {[
+                        {
+                            icon: Camera,
+                            title: "Photographies",
+                            description:
+                                "Revivez les rencontres et les moments marquants de WSA.",
+                        },
+                        {
+                            icon: Video,
+                            title: "Vidéos",
+                            description:
+                                "Un espace destiné à accueillir nos futurs reportages et contenus vidéo.",
+                        },
+                        {
+                            icon: Calendar,
+                            title: "Événements",
+                            description:
+                                "Suivez progressivement les activités et initiatives de notre académie.",
+                        },
+                    ].map((item, index) => {
 
-                    <div className="bg-white rounded-[30px] p-8 shadow-xl">
-                        <Video className="text-[#B8860B]" size={40} />
+                        const Icon = item.icon;
 
-                        <h3 className="text-3xl font-bold text-[#111111] mt-6">
-                            Vidéos
-                        </h3>
+                        return (
 
-                        <p className="text-gray-600 mt-4">
-                            Retours d'expériences, interviews et résumés vidéo.
-                        </p>
-                    </div>
+                            <motion.div
+                                key={item.title}
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{
+                                    duration: 0.7,
+                                    delay: index * 0.12,
+                                }}
+                                className="rounded-3xl border border-[#D4AF37]/20 bg-[#151515] p-9 transition-all duration-500 hover:border-[#D4AF37]/60 hover:-translate-y-2"
+                            >
 
-                    <div className="bg-white rounded-[30px] p-8 shadow-xl">
-                        <Calendar className="text-[#B8860B]" size={40} />
+                                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#D4AF37]/15">
 
-                        <h3 className="text-3xl font-bold text-[#111111] mt-6">
-                            Actualités
-                        </h3>
+                                    <Icon
+                                        size={32}
+                                        className="text-[#D4AF37]"
+                                    />
 
-                        <p className="text-gray-600 mt-4">
-                            Dernières activités et annonces importantes.
-                        </p>
-                    </div>
+                                </div>
 
-                </div>
+                                <h3 className="mt-7 text-2xl font-bold text-white">
 
-                {/* cartes événements */}
-                <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8 mt-20">
+                                    {item.title}
 
-                    {featuredEvents.map((event, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 35 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            whileHover={{ y: -10 }}
-                            transition={{
-                                duration: .6,
-                                delay: index * .1,
-                            }}
-                            className="bg-white overflow-hidden rounded-[32px] shadow-xl"
-                        >
-                            <img
-                                src={event.image}
-                                alt={event.title}
-                                className="h-72 w-full object-cover"
-                            />
-
-                            <div className="p-8">
-                <span className="text-[#B8860B] text-sm uppercase tracking-[0.2em] font-semibold">
-                  {event.category}
-                </span>
-
-                                <h3 className="mt-3 text-2xl font-bold text-[#111111]">
-                                    {event.title}
                                 </h3>
 
-                                <button className="mt-6 flex items-center gap-2 text-[#B8860B] font-semibold">
-                                    Découvrir
-                                    <ArrowRight size={18} />
-                                </button>
-                            </div>
-                        </motion.div>
-                    ))}
+                                <p className="mt-4 leading-relaxed text-gray-400">
+
+                                    {item.description}
+
+                                </p>
+
+                            </motion.div>
+
+                        );
+
+                    })}
 
                 </div>
 
-                {/* CTA */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1 }}
-                    className="mt-24"
-                >
-                    <div className="rounded-[40px] bg-[#111111] text-center p-14">
-                        <h3 className="text-3xl md:text-4xl font-bold text-white">
-                            Chaque événement raconte une histoire
+
+                {/* GALERIE PHOTOGRAPHIQUE */}
+
+                <div className="mt-28">
+
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="mb-14"
+                    >
+
+                        <div className="flex items-center gap-3 text-[#D4AF37]">
+
+                            <Images size={23} />
+
+                            <span className="text-sm font-semibold uppercase tracking-[0.35em]">
+                                Galerie photographique
+                            </span>
+
+                        </div>
+
+                        <h3 className="mt-5 text-3xl font-bold text-white md:text-5xl">
+
+                            Les moments qui nous construisent.
+
                         </h3>
 
-                        <p className="max-w-2xl mx-auto mt-6 text-gray-400">
-                            Retrouvez régulièrement de nouvelles photos,
-                            vidéos et moments marquants de la communauté WSA.
+                        <p className="mt-5 max-w-2xl leading-relaxed text-gray-400">
+
+                            Découvrez quelques moments authentiques
+                            de la vie de WSA ACADEMIA à travers
+                            nos propres photographies.
+
                         </p>
 
-                        <button className="mt-8 px-8 py-4 rounded-full bg-[#D4AF37] text-black font-semibold hover:scale-105 transition">
-                            Explorer toutes les actualités
-                        </button>
+                    </motion.div>
+
+
+                    <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+
+                        {featuredEvents.map((event, index) => (
+
+                            <motion.article
+                                key={event.title}
+                                initial={{ opacity: 0, y: 40 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{
+                                    once: true,
+                                    amount: 0.15,
+                                }}
+                                transition={{
+                                    duration: 0.7,
+                                    delay: index * 0.08,
+                                }}
+                                whileHover={{ y: -10 }}
+                                className="group overflow-hidden rounded-[30px] border border-white/10 bg-[#151515] transition-all duration-500 hover:border-[#D4AF37]/50"
+                            >
+
+                                {/* IMAGE */}
+
+                                <div className="relative h-[330px] overflow-hidden">
+
+                                    <img
+                                        src={event.image}
+                                        alt={event.title}
+                                        loading="lazy"
+                                        className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                                    />
+
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+
+                                    <div className="absolute bottom-5 left-5">
+
+                                        <span className="rounded-full border border-[#D4AF37]/50 bg-black/70 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#D4AF37] backdrop-blur-md">
+
+                                            {event.category}
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                {/* CONTENU */}
+
+                                <div className="p-8">
+
+                                    <h4 className="text-2xl font-bold leading-snug text-white transition-colors duration-300 group-hover:text-[#D4AF37]">
+
+                                        {event.title}
+
+                                    </h4>
+
+                                    <p className="mt-4 leading-relaxed text-gray-400">
+
+                                        {event.description}
+
+                                    </p>
+
+                                    <div className="mt-7 flex items-center gap-3 text-sm font-semibold text-[#D4AF37]">
+
+                                        <span>WSA ACADEMIA</span>
+
+                                        <ArrowRight
+                                            size={18}
+                                            className="transition-transform duration-300 group-hover:translate-x-2"
+                                        />
+
+                                    </div>
+
+                                </div>
+
+                            </motion.article>
+
+                        ))}
+
                     </div>
+
+                </div>
+
+
+                {/* SIGNATURE */}
+
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8 }}
+                    className="mt-28 overflow-hidden rounded-[35px] border border-[#D4AF37]/30 bg-gradient-to-br from-[#1C1A13] to-[#0D0D0D] px-8 py-16 text-center md:px-16"
+                >
+
+                    <Wine
+                        size={42}
+                        className="mx-auto text-[#D4AF37]"
+                    />
+
+                    <h3 className="mx-auto mt-8 max-w-3xl text-3xl font-bold text-white md:text-5xl">
+
+                        Une histoire qui commence.
+                        <span className="block mt-3 text-[#D4AF37]">
+                            Une ambition qui grandit.
+                        </span>
+
+                    </h3>
+
+                    <p className="mx-auto mt-7 max-w-2xl leading-relaxed text-gray-400">
+
+                        WSA ACADEMIA avance progressivement,
+                        portée par une vision, un engagement
+                        et la volonté de valoriser les métiers
+                        des vins et spiritueux.
+
+                    </p>
+
+                    <a
+                        href="#contact"
+                        className="mt-10 inline-flex items-center gap-3 rounded-full bg-[#D4AF37] px-9 py-4 font-bold text-black transition-all duration-300 hover:scale-105 hover:bg-[#E5C45C]"
+                    >
+
+                        Entrer en contact
+
+                        <ArrowRight size={19} />
+
+                    </a>
+
                 </motion.div>
 
             </div>
+
         </section>
     );
 }
