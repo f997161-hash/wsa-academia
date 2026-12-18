@@ -31,7 +31,6 @@ export default function Hero() {
             ===================================== */}
 
             <div className="absolute inset-0 -z-20">
-
                 <Image
                     src="/images/hero-bg.jpg"
                     alt="Univers de Wines & Spirits Academia"
@@ -45,7 +44,6 @@ export default function Hero() {
                         saturate-[0.9]
                     "
                 />
-
             </div>
 
             {/* =====================================
@@ -172,7 +170,6 @@ export default function Hero() {
                     lg:px-12
                 "
             >
-
                 <motion.div
                     initial={
                         shouldReduceMotion
@@ -193,14 +190,13 @@ export default function Hero() {
 
                     <div
                         className="
-                            mb-7
+                            mb-6
                             flex
                             flex-wrap
                             items-center
                             gap-3
                         "
                     >
-
                         <span
                             className="
                                 h-[2px]
@@ -223,22 +219,24 @@ export default function Hero() {
                         >
                             L&apos;art du vin et des spiritueux
                         </span>
-
                     </div>
 
                     {/* =====================================
                         TITRE PRINCIPAL
+                        VERSION PLUS ÉLÉGANTE
                     ===================================== */}
 
                     <h1
                         className="
                             font-title
-                            text-[clamp(2.5rem,7.5vw,6rem)]
+                            text-[clamp(2.15rem,5.2vw,4.5rem)]
                             font-semibold
-                            leading-[1.08]
+                            leading-[1.12]
                             tracking-[-0.025em]
                         "
                     >
+
+                        {/* WINES & */}
 
                         <span
                             className="
@@ -246,8 +244,24 @@ export default function Hero() {
                                 text-[var(--ivory)]
                             "
                         >
-                            WINES &amp;
+                            WINES{" "}
+
+                            <span
+                                className="
+                                    inline-block
+                                    align-baseline
+                                    text-[0.65em]
+                                    font-normal
+                                    italic
+                                    tracking-normal
+                                    text-[var(--gold-champagne)]
+                                "
+                            >
+                                &amp;
+                            </span>
                         </span>
+
+                        {/* SPIRITS */}
 
                         <span
                             className="
@@ -257,6 +271,8 @@ export default function Hero() {
                         >
                             SPIRITS
                         </span>
+
+                        {/* ACADEMIA */}
 
                         <span
                             className="
@@ -291,7 +307,6 @@ export default function Hero() {
                             sm:tracking-[0.2em]
                         "
                     >
-
                         <span>DOUALA</span>
 
                         <span
@@ -315,7 +330,6 @@ export default function Hero() {
                         />
 
                         <span>STANDARDS INTERNATIONAUX</span>
-
                     </div>
 
                     {/* =====================================
@@ -478,7 +492,6 @@ export default function Hero() {
                             opacity-80
                         "
                     >
-
                         <span
                             className="
                                 h-px
@@ -502,9 +515,7 @@ export default function Hero() {
                     </div>
 
                 </motion.div>
-
             </div>
-
         </section>
     );
 }
