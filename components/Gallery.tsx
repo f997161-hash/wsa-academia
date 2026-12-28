@@ -81,7 +81,6 @@ const images: GalleryMedia[] = [
 
 /* =========================================
    VIDÉOS
-   Ajouter ici les véritables vidéos WSA
 ========================================= */
 
 const videos: GalleryMedia[] = [];
@@ -119,9 +118,7 @@ export default function Gallery() {
     const shouldReduceMotion = useReducedMotion();
 
     const closeButtonRef = useRef<HTMLButtonElement>(null);
-
     const previousFocusRef = useRef<HTMLElement | null>(null);
-
     const dialogRef = useRef<HTMLDivElement>(null);
 
     const isOpen = selectedMedia !== null;
@@ -137,7 +134,6 @@ export default function Gallery() {
         }))
         .filter((item) => {
             if (activeFilter === "all") return true;
-
             return item.type === activeFilter;
         });
 
@@ -179,25 +175,23 @@ export default function Gallery() {
             if (currentPosition === -1) return current;
 
             const nextPosition =
-                (
-                    currentPosition +
+                (currentPosition +
                     direction +
-                    filteredMedia.length
-                ) % filteredMedia.length;
+                    filteredMedia.length) %
+                filteredMedia.length;
 
             return filteredMedia[nextPosition].originalIndex;
         });
     };
 
     /* =====================================
-       GESTION DU CLAVIER ET DU SCROLL
+       CLAVIER ET SCROLL
     ===================================== */
 
     useEffect(() => {
         if (!isOpen) return;
 
-        const previousOverflow =
-            document.body.style.overflow;
+        const previousOverflow = document.body.style.overflow;
 
         document.body.style.overflow = "hidden";
 
@@ -256,16 +250,12 @@ export default function Gallery() {
             }
         };
 
-        document.addEventListener(
-            "keydown",
-            handleKeyDown
-        );
+        document.addEventListener("keydown", handleKeyDown);
 
         return () => {
             window.clearTimeout(focusTimer);
 
-            document.body.style.overflow =
-                previousOverflow;
+            document.body.style.overflow = previousOverflow;
 
             document.removeEventListener(
                 "keydown",
@@ -275,7 +265,6 @@ export default function Gallery() {
             previousFocusRef.current?.focus();
         };
 
-        // La navigation utilise les médias du filtre actif.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isOpen, activeFilter]);
 
@@ -291,8 +280,7 @@ export default function Gallery() {
     const currentPosition =
         selectedMedia !== null
             ? filteredMedia.findIndex(
-                (item) =>
-                    item.originalIndex === selectedMedia
+                (item) => item.originalIndex === selectedMedia
             )
             : -1;
 
@@ -305,7 +293,7 @@ export default function Gallery() {
             ? false
             : {
                 opacity: 0,
-                y: 30,
+                y: 20,
             },
 
         whileInView: {
@@ -315,7 +303,7 @@ export default function Gallery() {
 
         viewport: {
             once: true,
-            amount: 0.15,
+            amount: 0.1,
         },
     };
 
@@ -329,13 +317,10 @@ export default function Gallery() {
                 id="gallery"
                 aria-labelledby="gallery-title"
                 className="
-                    relative
-                    isolate
-                    overflow-hidden
+                    relative isolate overflow-hidden
                     bg-[#F1E8DB]
-                    px-5
-                    py-20
-                    sm:px-8
+                    px-4 py-12
+                    sm:px-8 sm:py-16
                     md:py-28
                     lg:py-32
                 "
@@ -345,93 +330,63 @@ export default function Gallery() {
                 <div
                     aria-hidden="true"
                     className="
-                        pointer-events-none
-                        absolute
-                        -left-40
-                        -top-40
-                        -z-10
-                        h-[500px]
-                        w-[500px]
-                        rounded-full
-                        bg-[#E8D5A3]/60
-                        blur-[120px]
+                        pointer-events-none absolute -left-40 -top-40
+                        -z-10 h-[350px] w-[350px]
+                        rounded-full bg-[#E8D5A3]/60
+                        blur-[100px]
+                        sm:h-[500px] sm:w-[500px]
+                        sm:blur-[120px]
                     "
                 />
 
                 <div
                     aria-hidden="true"
                     className="
-                        pointer-events-none
-                        absolute
-                        -bottom-40
-                        -right-40
-                        -z-10
-                        h-[500px]
-                        w-[500px]
-                        rounded-full
-                        bg-[#F1DFE1]/70
-                        blur-[120px]
+                        pointer-events-none absolute -bottom-40 -right-40
+                        -z-10 h-[350px] w-[350px]
+                        rounded-full bg-[#F1DFE1]/70
+                        blur-[100px]
+                        sm:h-[500px] sm:w-[500px]
+                        sm:blur-[120px]
                     "
                 />
 
                 <div className="relative mx-auto max-w-7xl">
 
-                    {/* =====================================
-                        EN-TÊTE
-                    ===================================== */}
+                    {/* EN-TÊTE */}
 
                     <motion.div
                         {...revealAnimation}
-                        transition={{ duration: 0.7 }}
+                        transition={{ duration: 0.6 }}
                         className="
-                            mx-auto
-                            mb-14
-                            max-w-3xl
-                            text-center
+                            mx-auto mb-8 max-w-3xl text-center
+                            sm:mb-12
                             md:mb-16
                         "
                     >
-                        <div
-                            className="
-                                mb-6
-                                flex
-                                items-center
-                                justify-center
-                                gap-4
-                            "
-                        >
-                            <span className="h-px w-9 bg-[#B87550]" />
+                        <div className="mb-4 flex items-center justify-center gap-3 sm:mb-6 sm:gap-4">
 
-                            <p
-                                className="
-                                    text-xs
-                                    font-semibold
-                                    uppercase
-                                    tracking-[0.25em]
-                                    text-[#651D32]
-                                    sm:text-sm
-                                "
-                            >
+                            <span className="h-px w-7 bg-[#B87550] sm:w-9" />
+
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#651D32] sm:text-sm">
                                 Galerie
                             </p>
 
-                            <span className="h-px w-9 bg-[#B87550]" />
+                            <span className="h-px w-7 bg-[#B87550] sm:w-9" />
+
                         </div>
 
                         <h2
                             id="gallery-title"
                             className="
-                                font-title
-                                text-4xl
-                                font-semibold
-                                leading-tight
-                                text-[#35101F]
+                                font-title text-3xl font-semibold
+                                leading-tight text-[#35101F]
                                 sm:text-5xl
                                 lg:text-6xl
                             "
                         >
                             L&apos;Univers
-                            <span className="ml-3 text-[#85364D]">
+                            <span className="ml-2 text-[#85364D] sm:ml-3">
                                 WSA
                             </span>
                         </h2>
@@ -439,28 +394,19 @@ export default function Gallery() {
                         <div
                             aria-hidden="true"
                             className="
-                                mx-auto
-                                mt-7
-                                h-[2px]
-                                w-20
+                                mx-auto mt-4 h-[2px] w-16
                                 bg-gradient-to-r
-                                from-[#651D32]
-                                via-[#B87550]
-                                to-[#D4AF37]
+                                from-[#651D32] via-[#B87550] to-[#D4AF37]
+                                sm:mt-7 sm:w-20
                             "
                         />
 
-                        <p
-                            className="
-                                mx-auto
-                                mt-7
-                                max-w-2xl
-                                text-base
-                                leading-[1.9]
-                                text-[#654C52]
-                                md:text-lg
-                            "
-                        >
+                        <p className="
+                            mx-auto mt-4 max-w-2xl
+                            text-xs leading-6 text-[#654C52]
+                            sm:mt-7 sm:text-base sm:leading-[1.9]
+                            md:text-lg
+                        ">
                             Découvrez l&apos;élégance,
                             l&apos;excellence et le savoir-faire
                             qui définissent Wines &amp;
@@ -468,34 +414,19 @@ export default function Gallery() {
                         </p>
                     </motion.div>
 
-                    {/* =====================================
-                        FILTRES
-                    ===================================== */}
+
+                    {/* FILTRES */}
 
                     {hasVideos && (
-                        <div
-                            className="
-                                mb-12
-                                flex
-                                flex-wrap
-                                items-center
-                                justify-center
-                                gap-3
-                            "
-                        >
+                        <div className="
+                            mb-8 flex flex-wrap items-center
+                            justify-center gap-2
+                            sm:mb-12 sm:gap-3
+                        ">
                             {[
-                                {
-                                    label: "Tout découvrir",
-                                    value: "all",
-                                },
-                                {
-                                    label: "Photographies",
-                                    value: "image",
-                                },
-                                {
-                                    label: "Vidéos",
-                                    value: "video",
-                                },
+                                { label: "Tout découvrir", value: "all" },
+                                { label: "Photographies", value: "image" },
+                                { label: "Vidéos", value: "video" },
                             ].map((filter) => {
                                 const isActive =
                                     activeFilter === filter.value;
@@ -514,14 +445,11 @@ export default function Gallery() {
                                         }
                                         aria-pressed={isActive}
                                         className={`
-                                            rounded-full
-                                            border
-                                            px-5
-                                            py-3
-                                            text-sm
-                                            font-semibold
-                                            transition-all
-                                            duration-300
+                                            rounded-full border
+                                            px-4 py-2
+                                            text-[11px] font-semibold
+                                            transition-all duration-300
+                                            sm:px-5 sm:py-3 sm:text-sm
                                             ${
                                             isActive
                                                 ? "border-[#651D32] bg-[#651D32] text-white"
@@ -536,20 +464,15 @@ export default function Gallery() {
                         </div>
                     )}
 
-                    {/* =====================================
-                        GRILLE DES MÉDIAS
-                    ===================================== */}
 
-                    <div
-                        className="
-                            grid
-                            grid-cols-1
-                            gap-6
-                            sm:grid-cols-2
-                            lg:grid-cols-3
-                            lg:gap-8
-                        "
-                    >
+                    {/* GRILLE DES MÉDIAS */}
+
+                    <div className="
+                        grid grid-cols-2 gap-2.5
+                        sm:gap-5
+                        lg:grid-cols-3 lg:gap-8
+                    ">
+
                         {filteredMedia.map((item, index) => (
 
                             <motion.button
@@ -557,42 +480,35 @@ export default function Gallery() {
                                 type="button"
                                 {...revealAnimation}
                                 transition={{
-                                    duration: 0.6,
+                                    duration: 0.5,
                                     delay: shouldReduceMotion
                                         ? 0
-                                        : index * 0.08,
+                                        : index * 0.06,
                                 }}
                                 whileHover={
                                     shouldReduceMotion
                                         ? undefined
-                                        : { y: -7 }
+                                        : { y: -5 }
                                 }
                                 onClick={() =>
                                     openMedia(item.originalIndex)
                                 }
-                                aria-label={
-                                    `Ouvrir ${item.title}`
-                                }
+                                aria-label={`Ouvrir ${item.title}`}
                                 className={`
-                                    group
-                                    relative
-                                    block
-                                    h-72
-                                    w-full
-                                    overflow-hidden
-                                    rounded-[26px]
-                                    border
-                                    bg-[#432438]
+                                    group relative block
+                                    h-[190px] w-full
+                                    overflow-hidden rounded-xl
+                                    border bg-[#432438]
                                     text-left
-                                    shadow-[0_16px_45px_rgba(53,16,31,0.12)]
-                                    transition-shadow
-                                    duration-300
-                                    hover:shadow-[0_25px_60px_rgba(53,16,31,0.22)]
-                                    sm:h-80
+                                    shadow-[0_10px_30px_rgba(53,16,31,0.12)]
+                                    transition-shadow duration-300
+                                    hover:shadow-[0_20px_45px_rgba(53,16,31,0.22)]
+                                    sm:h-80 sm:rounded-[22px]
                                     lg:h-96
                                     ${cardAccents[index % cardAccents.length]}
                                 `}
                             >
+
                                 {/* IMAGE OU APERÇU VIDÉO */}
 
                                 {item.type === "image" ? (
@@ -601,14 +517,13 @@ export default function Gallery() {
                                         alt={item.title}
                                         fill
                                         sizes="
-                                            (max-width: 639px) 100vw,
+                                            (max-width: 639px) 50vw,
                                             (max-width: 1023px) 50vw,
                                             33vw
                                         "
                                         className="
                                             object-cover
-                                            transition-transform
-                                            duration-700
+                                            transition-transform duration-700
                                             group-hover:scale-105
                                         "
                                     />
@@ -617,146 +532,106 @@ export default function Gallery() {
                                         src={item.poster}
                                         alt={item.title}
                                         fill
-                                        sizes="
-                                            (max-width: 639px) 100vw,
-                                            (max-width: 1023px) 50vw,
-                                            33vw
-                                        "
+                                        sizes="50vw"
                                         className="object-cover"
                                     />
                                 ) : (
-                                    <div
-                                        className="
-                                            absolute
-                                            inset-0
-                                            bg-gradient-to-br
-                                            from-[#651D32]
-                                            to-[#271721]
-                                        "
-                                    />
+                                    <div className="
+                                        absolute inset-0
+                                        bg-gradient-to-br
+                                        from-[#651D32] to-[#271721]
+                                    " />
                                 )}
+
 
                                 {/* DÉGRADÉ */}
 
                                 <div
                                     aria-hidden="true"
                                     className="
-                                        absolute
-                                        inset-0
+                                        absolute inset-0
                                         bg-gradient-to-t
-                                        from-[#210D18]/90
-                                        via-[#210D18]/15
+                                        from-[#210D18]/95
+                                        via-[#210D18]/20
                                         to-transparent
                                     "
                                 />
 
-                                {/* EFFET COLORÉ */}
-
-                                <div
-                                    aria-hidden="true"
-                                    className="
-                                        absolute
-                                        inset-0
-                                        bg-[#B87550]/0
-                                        transition-colors
-                                        duration-500
-                                        group-hover:bg-[#B87550]/10
-                                    "
-                                />
 
                                 {/* ICÔNE */}
 
-                                <div
-                                    className="
-                                        absolute
-                                        right-5
-                                        top-5
-                                        flex
-                                        h-11
-                                        w-11
-                                        items-center
-                                        justify-center
-                                        rounded-full
-                                        border
-                                        border-white/30
-                                        bg-[#35101F]/60
-                                        text-white
-                                        backdrop-blur-md
-                                    "
-                                >
+                                <div className="
+                                    absolute right-2 top-2
+                                    flex h-7 w-7 items-center justify-center
+                                    rounded-full border border-white/30
+                                    bg-[#35101F]/60 text-white
+                                    backdrop-blur-md
+                                    sm:right-5 sm:top-5
+                                    sm:h-11 sm:w-11
+                                ">
                                     {item.type === "video" ? (
                                         <Play
-                                            size={20}
-                                            aria-hidden="true"
+                                            size={14}
+                                            className="sm:h-5 sm:w-5"
                                         />
                                     ) : (
                                         <Camera
-                                            size={20}
-                                            aria-hidden="true"
+                                            size={14}
+                                            className="sm:h-5 sm:w-5"
                                         />
                                     )}
                                 </div>
 
+
                                 {/* DESCRIPTION */}
 
-                                <div
-                                    className="
-                                        absolute
-                                        bottom-0
-                                        left-0
-                                        right-0
-                                        p-6
-                                        sm:p-7
-                                    "
-                                >
-                                    <span
-                                        className="
-                                            mb-3
-                                            block
-                                            text-[10px]
-                                            font-semibold
-                                            uppercase
-                                            tracking-[0.25em]
-                                            text-[#E8D5A3]
-                                        "
-                                    >
+                                <div className="
+                                    absolute bottom-0 left-0 right-0
+                                    p-2.5
+                                    sm:p-6
+                                    md:p-7
+                                ">
+                                    <span className="
+                                        mb-1.5 block
+                                        text-[7px] font-semibold
+                                        uppercase tracking-[0.15em]
+                                        text-[#E8D5A3]
+                                        sm:mb-3 sm:text-[10px]
+                                        sm:tracking-[0.25em]
+                                    ">
                                         {item.type === "video"
                                             ? "Vidéo WSA"
                                             : "Galerie WSA"}
                                     </span>
 
-                                    <h3
-                                        className="
-                                            font-title
-                                            text-2xl
-                                            font-semibold
-                                            text-white
-                                            sm:text-3xl
-                                        "
-                                    >
+                                    <h3 className="
+                                        font-title text-sm font-semibold
+                                        leading-tight text-white
+                                        sm:text-2xl
+                                        md:text-3xl
+                                    ">
                                         {item.title}
                                     </h3>
 
-                                    <p
-                                        className="
-                                            mt-2
-                                            text-sm
-                                            leading-relaxed
-                                            text-[#F1E8DB]
-                                        "
-                                    >
+                                    <p className="
+                                        mt-1 line-clamp-2
+                                        text-[9px] leading-snug
+                                        text-[#F1E8DB]
+                                        sm:mt-2 sm:text-sm sm:leading-relaxed
+                                    ">
                                         {item.description}
                                     </p>
-
                                 </div>
 
                             </motion.button>
 
                         ))}
+
                     </div>
 
                 </div>
             </section>
+
 
             {/* =====================================
                 VISUALISATION GRAND FORMAT
@@ -780,17 +655,12 @@ export default function Gallery() {
                             }
                         }}
                         className="
-                            fixed
-                            inset-0
-                            z-[9999]
-                            flex
-                            items-center
-                            justify-center
+                            fixed inset-0 z-[9999]
+                            flex items-center justify-center
                             bg-[#210D18]/95
-                            px-3
-                            py-4
+                            px-2 py-3
                             backdrop-blur-xl
-                            sm:px-6
+                            sm:px-6 sm:py-4
                         "
                     >
 
@@ -798,9 +668,7 @@ export default function Gallery() {
                             ref={dialogRef}
                             role="dialog"
                             aria-modal="true"
-                            aria-label={
-                                `Galerie WSA : ${currentMedia.title}`
-                            }
+                            aria-label={`Galerie WSA : ${currentMedia.title}`}
                             tabIndex={-1}
                             initial={
                                 shouldReduceMotion
@@ -814,70 +682,44 @@ export default function Gallery() {
                                 opacity: 1,
                                 scale: 1,
                             }}
-                            exit={{
-                                opacity: 0,
-                            }}
+                            exit={{ opacity: 0 }}
                             transition={{ duration: 0.25 }}
                             className="
-                                relative
-                                flex
-                                h-full
-                                max-h-[95dvh]
-                                w-full
-                                max-w-6xl
-                                flex-col
-                                overflow-hidden
-                                rounded-[22px]
-                                border
-                                border-[#E8D5A3]/20
+                                relative flex h-full max-h-[95dvh]
+                                w-full max-w-6xl flex-col
+                                overflow-hidden rounded-2xl
+                                border border-[#E8D5A3]/20
                                 bg-[#1B1018]
                                 shadow-[0_30px_100px_rgba(0,0,0,0.4)]
+                                sm:rounded-[22px]
                             "
                         >
 
                             {/* EN-TÊTE */}
 
-                            <div
-                                className="
-                                    flex
-                                    shrink-0
-                                    items-center
-                                    justify-between
-                                    gap-4
-                                    border-b
-                                    border-white/10
-                                    px-5
-                                    py-4
-                                    sm:px-7
-                                "
-                            >
-
+                            <div className="
+                                flex shrink-0 items-center justify-between
+                                gap-3 border-b border-white/10
+                                px-3 py-3
+                                sm:px-7 sm:py-4
+                            ">
                                 <div>
-
-                                    <p
-                                        className="
-                                            text-[10px]
-                                            font-semibold
-                                            uppercase
-                                            tracking-[0.2em]
-                                            text-[#E8D5A3]
-                                        "
-                                    >
+                                    <p className="
+                                        text-[8px] font-semibold
+                                        uppercase tracking-[0.2em]
+                                        text-[#E8D5A3]
+                                        sm:text-[10px]
+                                    ">
                                         WSA Academia
                                     </p>
 
-                                    <h3
-                                        className="
-                                            font-title
-                                            mt-1
-                                            text-lg
-                                            text-white
-                                            sm:text-2xl
-                                        "
-                                    >
+                                    <h3 className="
+                                        font-title mt-1
+                                        text-base text-white
+                                        sm:text-2xl
+                                    ">
                                         {currentMedia.title}
                                     </h3>
-
                                 </div>
 
                                 <button
@@ -886,42 +728,26 @@ export default function Gallery() {
                                     onClick={closeMedia}
                                     aria-label="Fermer la galerie"
                                     className="
-                                        flex
-                                        h-11
-                                        w-11
-                                        shrink-0
-                                        items-center
-                                        justify-center
-                                        rounded-full
-                                        border
-                                        border-white/20
-                                        bg-white/10
-                                        text-white
-                                        transition-colors
-                                        hover:bg-[#651D32]
+                                        flex h-9 w-9 shrink-0
+                                        items-center justify-center
+                                        rounded-full border border-white/20
+                                        bg-white/10 text-white
+                                        transition-colors hover:bg-[#651D32]
+                                        sm:h-11 sm:w-11
                                     "
                                 >
-                                    <X
-                                        size={22}
-                                        aria-hidden="true"
-                                    />
+                                    <X size={19} />
                                 </button>
-
                             </div>
+
 
                             {/* MÉDIA PRINCIPAL */}
 
-                            <div
-                                className="
-                                    relative
-                                    min-h-0
-                                    flex-1
-                                    bg-[#100B10]
-                                "
-                            >
-
+                            <div className="
+                                relative min-h-0 flex-1
+                                bg-[#100B10]
+                            ">
                                 {currentMedia.type === "image" ? (
-
                                     <Image
                                         key={currentMedia.src}
                                         src={currentMedia.src}
@@ -930,9 +756,7 @@ export default function Gallery() {
                                         sizes="100vw"
                                         className="object-contain"
                                     />
-
                                 ) : (
-
                                     <video
                                         key={currentMedia.src}
                                         src={currentMedia.src}
@@ -941,136 +765,82 @@ export default function Gallery() {
                                         playsInline
                                         preload="metadata"
                                         className="
-                                            h-full
-                                            w-full
-                                            object-contain
+                                            h-full w-full object-contain
                                         "
                                     >
                                         Votre navigateur ne prend
                                         pas en charge cette vidéo.
                                     </video>
-
                                 )}
-
                             </div>
+
 
                             {/* NAVIGATION ET LÉGENDE */}
 
-                            <div
-                                className="
-                                    flex
-                                    shrink-0
-                                    flex-col
-                                    gap-4
-                                    border-t
-                                    border-white/10
-                                    px-4
-                                    py-4
-                                    sm:flex-row
-                                    sm:items-center
-                                    sm:justify-between
-                                    sm:px-7
-                                "
-                            >
-
-                                <div
-                                    className="
-                                        text-center
-                                        sm:text-left
-                                    "
-                                >
-
+                            <div className="
+                                flex shrink-0 flex-col gap-2
+                                border-t border-white/10
+                                px-3 py-3
+                                sm:flex-row sm:items-center
+                                sm:justify-between sm:gap-4
+                                sm:px-7 sm:py-4
+                            ">
+                                <div className="text-center sm:text-left">
                                     <p
                                         aria-live="polite"
                                         className="
-                                            text-xs
-                                            font-semibold
-                                            tracking-widest
-                                            text-[#E8D5A3]
+                                            text-[10px] font-semibold
+                                            tracking-widest text-[#E8D5A3]
+                                            sm:text-xs
                                         "
                                     >
                                         {currentPosition + 1} /{" "}
                                         {filteredMedia.length}
                                     </p>
 
-                                    <p
-                                        className="
-                                            mt-1
-                                            text-xs
-                                            text-[#F1E8DB]
-                                            sm:text-sm
-                                        "
-                                    >
+                                    <p className="
+                                        mt-1 text-[10px] text-[#F1E8DB]
+                                        sm:text-sm
+                                    ">
                                         {currentMedia.description}
                                     </p>
-
                                 </div>
 
-                                <div
-                                    className="
-                                        flex
-                                        items-center
-                                        justify-center
-                                        gap-3
-                                    "
-                                >
-
+                                <div className="
+                                    flex items-center justify-center gap-3
+                                ">
                                     <button
                                         type="button"
-                                        onClick={() =>
-                                            navigateMedia(-1)
-                                        }
+                                        onClick={() => navigateMedia(-1)}
                                         aria-label="Média précédent"
                                         className="
-                                            flex
-                                            h-12
-                                            w-12
-                                            items-center
-                                            justify-center
-                                            rounded-full
-                                            border
-                                            border-[#E8D5A3]/35
-                                            bg-white/10
-                                            text-white
-                                            transition-colors
-                                            hover:bg-[#651D32]
+                                            flex h-10 w-10 items-center
+                                            justify-center rounded-full
+                                            border border-[#E8D5A3]/35
+                                            bg-white/10 text-white
+                                            transition-colors hover:bg-[#651D32]
+                                            sm:h-12 sm:w-12
                                         "
                                     >
-                                        <ArrowLeft
-                                            size={21}
-                                            aria-hidden="true"
-                                        />
+                                        <ArrowLeft size={19} />
                                     </button>
 
                                     <button
                                         type="button"
-                                        onClick={() =>
-                                            navigateMedia(1)
-                                        }
+                                        onClick={() => navigateMedia(1)}
                                         aria-label="Média suivant"
                                         className="
-                                            flex
-                                            h-12
-                                            w-12
-                                            items-center
-                                            justify-center
-                                            rounded-full
-                                            border
-                                            border-[#E8D5A3]/35
-                                            bg-white/10
-                                            text-white
-                                            transition-colors
-                                            hover:bg-[#651D32]
+                                            flex h-10 w-10 items-center
+                                            justify-center rounded-full
+                                            border border-[#E8D5A3]/35
+                                            bg-white/10 text-white
+                                            transition-colors hover:bg-[#651D32]
+                                            sm:h-12 sm:w-12
                                         "
                                     >
-                                        <ArrowRight
-                                            size={21}
-                                            aria-hidden="true"
-                                        />
+                                        <ArrowRight size={19} />
                                     </button>
-
                                 </div>
-
                             </div>
 
                         </motion.div>

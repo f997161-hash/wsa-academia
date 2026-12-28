@@ -13,19 +13,22 @@ const statistics = [
         icon: FaGraduationCap,
         value: "~5",
         label: "Professionnels formés",
-        description: "Des compétences développées dans l'univers des vins et spiritueux.",
+        description:
+            "Des compétences développées dans l'univers des vins et spiritueux.",
     },
     {
         icon: FaHandshake,
         value: "~5",
         label: "Personnes accompagnées",
-        description: "Un accompagnement orienté vers le développement professionnel.",
+        description:
+            "Un accompagnement orienté vers le développement professionnel.",
     },
     {
         icon: FaBuilding,
         value: "2",
         label: "Entreprises accompagnées",
-        description: "Des collaborations au service du développement des équipes.",
+        description:
+            "Des collaborations au service du développement des équipes.",
     },
 ];
 
@@ -36,40 +39,50 @@ export default function Stats() {
         <section
             id="stats"
             aria-labelledby="stats-title"
-            className="relative overflow-hidden bg-[#080808] px-5 py-16 sm:px-8 md:py-24"
+            className="relative overflow-hidden bg-[#080808] px-4 py-11 sm:px-8 sm:py-16 md:py-20"
         >
             <div className="mx-auto max-w-6xl">
 
                 {/* EN-TÊTE */}
+
                 <motion.div
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+                    initial={
+                        shouldReduceMotion
+                            ? false
+                            : { opacity: 0, y: 15 }
+                    }
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.7 }}
-                    className="mx-auto mb-14 max-w-3xl text-center md:mb-20"
+                    transition={{ duration: 0.6 }}
+                    className="mx-auto mb-9 max-w-3xl text-center sm:mb-14"
                 >
-                    <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#D4AF37] sm:text-sm">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#D4AF37] sm:text-xs sm:tracking-[0.35em]">
                         Notre impact
                     </p>
 
                     <h2
                         id="stats-title"
-                        className="mt-5 font-title text-3xl font-semibold text-white sm:text-4xl md:text-5xl"
+                        className="mt-3 font-title text-2xl font-semibold text-white sm:mt-5 sm:text-4xl md:text-5xl"
                     >
-                        WSA <span className="text-[#D4AF37]">EN CHIFFRES</span>
+                        WSA{" "}
+                        <span className="text-[#D4AF37]">
+                            EN CHIFFRES
+                        </span>
                     </h2>
 
-                    <div className="mx-auto mt-6 h-px w-16 bg-[#D4AF37]/70" />
+                    <div className="mx-auto mt-4 h-px w-12 bg-[#D4AF37]/70 sm:mt-6 sm:w-16" />
 
-                    <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-gray-400 sm:text-base">
-                        Des premiers résultats qui témoignent de notre engagement
-                        dans la formation, l'accompagnement et le développement
+                    <p className="mx-auto mt-4 max-w-2xl text-xs leading-relaxed text-gray-400 sm:mt-6 sm:text-base">
+                        Des premiers résultats qui témoignent de notre
+                        engagement dans la formation et le développement
                         des compétences professionnelles.
                     </p>
                 </motion.div>
 
+
                 {/* INDICATEURS */}
-                <div className="grid grid-cols-1 divide-y divide-[#D4AF37]/25 md:grid-cols-3 md:divide-x md:divide-y-0">
+
+                <div className="grid grid-cols-3 divide-x divide-[#D4AF37]/20">
 
                     {statistics.map((item, index) => {
                         const Icon = item.icon;
@@ -80,30 +93,32 @@ export default function Stats() {
                                 initial={
                                     shouldReduceMotion
                                         ? false
-                                        : { opacity: 0, y: 25 }
+                                        : { opacity: 0, y: 15 }
                                 }
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{
-                                    duration: 0.6,
-                                    delay: shouldReduceMotion ? 0 : index * 0.12,
+                                    duration: 0.5,
+                                    delay: shouldReduceMotion
+                                        ? 0
+                                        : index * 0.12,
                                 }}
-                                className="flex flex-col items-center px-5 py-9 text-center md:px-7 md:py-5"
+                                className="flex min-w-0 flex-col items-center px-2 py-3 text-center sm:px-5 sm:py-5"
                             >
                                 <Icon
-                                    className="mb-5 text-2xl text-[#D4AF37]"
+                                    className="mb-3 text-lg text-[#D4AF37] sm:mb-5 sm:text-2xl"
                                     aria-hidden="true"
                                 />
 
-                                <p className="font-title text-5xl font-semibold text-[#D4AF37] sm:text-6xl">
+                                <p className="font-title text-3xl font-semibold text-[#D4AF37] sm:text-5xl md:text-6xl">
                                     {item.value}
                                 </p>
 
-                                <h3 className="mt-4 text-base font-semibold text-white sm:text-lg">
+                                <h3 className="mt-2 text-[10px] font-semibold leading-tight text-white sm:mt-4 sm:text-base md:text-lg">
                                     {item.label}
                                 </h3>
 
-                                <p className="mt-3 max-w-xs text-sm leading-relaxed text-gray-400">
+                                <p className="mt-2 hidden max-w-xs text-sm leading-relaxed text-gray-400 sm:block sm:mt-3">
                                     {item.description}
                                 </p>
                             </motion.article>
@@ -112,8 +127,10 @@ export default function Stats() {
 
                 </div>
 
+
                 {/* NOTE */}
-                <p className="mt-12 text-center text-xs italic text-gray-500">
+
+                <p className="mt-6 text-center text-[9px] italic text-gray-500 sm:mt-10 sm:text-xs">
                     Chiffres indicatifs reflétant les premières réalisations de WSA Academia.
                 </p>
 

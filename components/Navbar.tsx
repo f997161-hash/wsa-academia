@@ -64,9 +64,9 @@ export default function Navbar() {
         const handleScroll = () => {
             const currentScroll = window.scrollY;
 
-            setScrolled(currentScroll > 50);
+            setScrolled(currentScroll > 30);
 
-            if (currentScroll < 100) {
+            if (currentScroll < 100 || mobileOpen) {
                 setVisible(true);
             } else if (currentScroll > lastScroll + 5) {
                 setVisible(false);
@@ -85,14 +85,13 @@ export default function Navbar() {
         return () => {
             window.removeEventListener("scroll", handleScroll);
         };
-    }, []);
+    }, [mobileOpen]);
 
     const closeMenus = () => {
         setMobileOpen(false);
         setActiveDropdown(null);
     };
 
-    // NAVIGATION CORRIGÉE
     const scrollToSection = (href: string) => {
         const sectionId = href.replace("#", "");
         const section = document.getElementById(sectionId);
@@ -108,35 +107,38 @@ export default function Navbar() {
             const sectionPosition =
                 section.getBoundingClientRect().top + window.scrollY;
 
+            const offset = window.innerWidth < 768 ? 70 : 100;
+
             window.scrollTo({
-                top: Math.max(0, sectionPosition - 100),
+                top: Math.max(0, sectionPosition - offset),
                 behavior: "smooth",
             });
-        }, 350);
+        }, 100);
     };
 
     return (
         <motion.nav
             initial={{ y: -100 }}
             animate={{ y: visible ? 0 : -120 }}
-            transition={{ duration: 0.35, ease: "easeInOut" }}
-            className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
                 scrolled
-                    ? "bg-black/95 backdrop-blur-xl border-b border-[#D4AF37]/20 shadow-2xl"
+                    ? "border-b border-[#D4AF37]/20 bg-black/95 shadow-2xl backdrop-blur-xl"
                     : "bg-black/75 backdrop-blur-md"
             }`}
         >
-            <div className="max-w-[1500px] mx-auto px-5 lg:px-10">
+            <div className="mx-auto max-w-[1500px] px-4 sm:px-5 lg:px-10">
 
-                <div className="flex items-center justify-between h-20 lg:h-24">
+                {/* BARRE PRINCIPALE */}
+                <div className="flex h-16 items-center justify-between sm:h-20 lg:h-24">
 
                     {/* LOGO */}
                     <button
                         onClick={() => scrollToSection("#home")}
-                        className="flex items-center gap-3 shrink-0"
+                        className="flex shrink-0 items-center gap-2 sm:gap-3"
                         aria-label="Retour à l'accueil"
                     >
-                        <div className="relative w-12 h-12 lg:w-14 lg:h-14 rounded-full overflow-hidden border border-[#D4AF37]/50">
+                        <div className="relative h-10 w-10 overflow-hidden rounded-full border border-[#D4AF37]/50 sm:h-12 sm:w-12 lg:h-14 lg:w-14">
                             <Image
                                 src="/images/logo-wsa.jpg"
                                 alt="WSA Academia"
@@ -147,30 +149,32 @@ export default function Navbar() {
                             />
                         </div>
 
-                        <div className="leading-tight text-left">
-                            <span className="block text-white text-xl lg:text-2xl font-bold tracking-[0.12em]">
+                        <div className="text-left leading-tight">
+                            <span className="block text-lg font-bold tracking-[0.12em] text-white sm:text-xl lg:text-2xl">
                                 WSA
                             </span>
 
-                            <span className="block text-[#D4AF37] text-[9px] lg:text-[10px] tracking-[0.2em] uppercase">
+                            <span className="block text-[7px] uppercase tracking-[0.13em] text-[#D4AF37] sm:text-[9px] sm:tracking-[0.2em] lg:text-[10px]">
                                 Wines & Spirits Academia
                             </span>
                         </div>
                     </button>
 
                     {/* NAVIGATION DESKTOP */}
-                    <div className="hidden xl:flex items-center gap-5">
+                    <div className="hidden items-center gap-5 xl:flex">
 
                         {navigation.map((item) => (
                             <div
                                 key={item.label}
                                 className="relative"
                                 onMouseEnter={() =>
-                                    item.dropdown && setActiveDropdown(item.label)
+                                    item.dropdown &&
+                                    setActiveDropdown(item.label)
                                 }
-                                onMouseLeave={() => setActiveDropdown(null)}
+                                onMouseLeave={() =>
+                                    setActiveDropdown(null)
+                                }
                             >
-
                                 {item.dropdown ? (
                                     <button
                                         onClick={() =>
@@ -180,7 +184,7 @@ export default function Navbar() {
                                                     : item.label
                                             )
                                         }
-                                        className="flex items-center gap-2 text-white/80 hover:text-[#D4AF37] transition-colors text-sm font-medium"
+                                        className="flex items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-[#D4AF37]"
                                     >
                                         {item.label}
 
@@ -194,42 +198,57 @@ export default function Navbar() {
                                     </button>
                                 ) : (
                                     <button
-                                        onClick={() => scrollToSection(item.href!)}
-                                        className="text-white/80 hover:text-[#D4AF37] transition-colors text-sm font-medium"
+                                        onClick={() =>
+                                            scrollToSection(item.href!)
+                                        }
+                                        className="text-sm font-medium text-white/80 transition-colors hover:text-[#D4AF37]"
                                     >
                                         {item.label}
                                     </button>
                                 )}
 
-                                {/* SOUS-MENUS */}
+                                {/* SOUS-MENUS DESKTOP */}
                                 <AnimatePresence>
                                     {item.dropdown &&
                                         activeDropdown === item.label && (
                                             <motion.div
-                                                initial={{ opacity: 0, y: 12 }}
-                                                animate={{ opacity: 1, y: 0 }}
-                                                exit={{ opacity: 0, y: 12 }}
-                                                transition={{ duration: 0.2 }}
-                                                className="absolute top-full left-0 mt-5 w-64 bg-[#111111] border border-[#D4AF37]/20 rounded-xl shadow-2xl overflow-hidden"
+                                                initial={{
+                                                    opacity: 0,
+                                                    y: 10,
+                                                }}
+                                                animate={{
+                                                    opacity: 1,
+                                                    y: 0,
+                                                }}
+                                                exit={{
+                                                    opacity: 0,
+                                                    y: 10,
+                                                }}
+                                                transition={{
+                                                    duration: 0.2,
+                                                }}
+                                                className="absolute left-0 top-full mt-5 w-64 overflow-hidden rounded-xl border border-[#D4AF37]/20 bg-[#111111] shadow-2xl"
                                             >
-                                                {item.dropdown.map((subItem) => (
-                                                    <button
-                                                        key={subItem.href}
-                                                        onClick={() =>
-                                                            scrollToSection(subItem.href)
-                                                        }
-                                                        className="block w-full text-left px-5 py-3 text-sm text-white/75 hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-all"
-                                                    >
-                                                        {subItem.label}
-                                                    </button>
-                                                ))}
+                                                {item.dropdown.map(
+                                                    (subItem) => (
+                                                        <button
+                                                            key={subItem.href}
+                                                            onClick={() =>
+                                                                scrollToSection(
+                                                                    subItem.href
+                                                                )
+                                                            }
+                                                            className="block w-full px-5 py-3 text-left text-sm text-white/75 transition-all hover:bg-[#D4AF37]/10 hover:text-[#D4AF37]"
+                                                        >
+                                                            {subItem.label}
+                                                        </button>
+                                                    )
+                                                )}
                                             </motion.div>
                                         )}
                                 </AnimatePresence>
-
                             </div>
                         ))}
-
                     </div>
 
                     {/* BOUTON MOBILE */}
@@ -238,10 +257,13 @@ export default function Navbar() {
                             setMobileOpen(!mobileOpen);
                             setActiveDropdown(null);
                         }}
-                        className="xl:hidden text-[#D4AF37] text-2xl p-2"
+                        className="flex h-10 w-10 items-center justify-center text-xl text-[#D4AF37] transition-colors hover:text-white xl:hidden"
                         aria-label={
-                            mobileOpen ? "Fermer le menu" : "Ouvrir le menu"
+                            mobileOpen
+                                ? "Fermer le menu"
+                                : "Ouvrir le menu"
                         }
+                        aria-expanded={mobileOpen}
                     >
                         {mobileOpen ? <FaTimes /> : <FaBars />}
                     </button>
@@ -253,13 +275,24 @@ export default function Navbar() {
             <AnimatePresence>
                 {mobileOpen && (
                     <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="xl:hidden bg-[#090909] border-t border-[#D4AF37]/20 overflow-hidden"
+                        initial={{
+                            opacity: 0,
+                            height: 0,
+                        }}
+                        animate={{
+                            opacity: 1,
+                            height: "auto",
+                        }}
+                        exit={{
+                            opacity: 0,
+                            height: 0,
+                        }}
+                        transition={{
+                            duration: 0.25,
+                        }}
+                        className="overflow-hidden border-t border-[#D4AF37]/20 bg-[#090909] xl:hidden"
                     >
-                        <div className="max-h-[75vh] overflow-y-auto px-6 py-6 space-y-2">
+                        <div className="max-h-[75vh] space-y-1 overflow-y-auto px-5 py-3 sm:px-6 sm:py-5">
 
                             {navigation.map((item) => (
                                 <div key={item.label}>
@@ -269,18 +302,20 @@ export default function Navbar() {
                                             <button
                                                 onClick={() =>
                                                     setActiveDropdown(
-                                                        activeDropdown === item.label
+                                                        activeDropdown ===
+                                                        item.label
                                                             ? null
                                                             : item.label
                                                     )
                                                 }
-                                                className="w-full flex items-center justify-between py-3 text-white font-medium hover:text-[#D4AF37] transition-colors"
+                                                className="flex w-full items-center justify-between py-3 text-sm font-medium text-white transition-colors hover:text-[#D4AF37] sm:text-base"
                                             >
                                                 {item.label}
 
                                                 <FaChevronDown
-                                                    className={`text-xs transition-transform ${
-                                                        activeDropdown === item.label
+                                                    className={`text-[10px] transition-transform ${
+                                                        activeDropdown ===
+                                                        item.label
                                                             ? "rotate-180"
                                                             : ""
                                                     }`}
@@ -288,32 +323,50 @@ export default function Navbar() {
                                             </button>
 
                                             <AnimatePresence>
-                                                {activeDropdown === item.label && (
-                                                    <motion.div
-                                                        initial={{ opacity: 0, height: 0 }}
-                                                        animate={{ opacity: 1, height: "auto" }}
-                                                        exit={{ opacity: 0, height: 0 }}
-                                                        className="pl-5 border-l border-[#D4AF37]/30 ml-2 overflow-hidden"
-                                                    >
-                                                        {item.dropdown.map((subItem) => (
-                                                            <button
-                                                                key={subItem.href}
-                                                                onClick={() =>
-                                                                    scrollToSection(subItem.href)
-                                                                }
-                                                                className="block w-full text-left py-3 text-sm text-white/60 hover:text-[#D4AF37] transition-colors"
-                                                            >
-                                                                {subItem.label}
-                                                            </button>
-                                                        ))}
-                                                    </motion.div>
-                                                )}
+                                                {activeDropdown ===
+                                                    item.label && (
+                                                        <motion.div
+                                                            initial={{
+                                                                opacity: 0,
+                                                                height: 0,
+                                                            }}
+                                                            animate={{
+                                                                opacity: 1,
+                                                                height: "auto",
+                                                            }}
+                                                            exit={{
+                                                                opacity: 0,
+                                                                height: 0,
+                                                            }}
+                                                            className="ml-2 overflow-hidden border-l border-[#D4AF37]/30 pl-4"
+                                                        >
+                                                            {item.dropdown.map(
+                                                                (subItem) => (
+                                                                    <button
+                                                                        key={
+                                                                            subItem.href
+                                                                        }
+                                                                        onClick={() =>
+                                                                            scrollToSection(
+                                                                                subItem.href
+                                                                            )
+                                                                        }
+                                                                        className="block w-full py-2.5 text-left text-xs text-white/65 transition-colors hover:text-[#D4AF37] sm:text-sm"
+                                                                    >
+                                                                        {subItem.label}
+                                                                    </button>
+                                                                )
+                                                            )}
+                                                        </motion.div>
+                                                    )}
                                             </AnimatePresence>
                                         </>
                                     ) : (
                                         <button
-                                            onClick={() => scrollToSection(item.href!)}
-                                            className="block w-full text-left py-3 text-white font-medium hover:text-[#D4AF37] transition-colors"
+                                            onClick={() =>
+                                                scrollToSection(item.href!)
+                                            }
+                                            className="block w-full py-3 text-left text-sm font-medium text-white transition-colors hover:text-[#D4AF37] sm:text-base"
                                         >
                                             {item.label}
                                         </button>

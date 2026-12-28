@@ -1,79 +1,68 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Prestige from "@/components/Prestige";
-
 import VisionMissionValues from "@/components/VisionMissionValues";
-
 import Stats from "@/components/Stats";
 import Programs from "@/components/Programs";
-
 import CorporateTraining from "@/components/CorporateTraining";
 import Masterclass from "@/components/Masterclass";
 import ClubWSA from "@/components/ClubWSA";
 import Events from "@/components/Events";
-
 import Gallery from "@/components/Gallery";
-
 import BoutiquePremium from "@/components/BoutiquePremium";
 import Staffing from "@/components/Staffing";
 import Partners from "@/components/Partners";
-
 import Founder from "@/components/Founder";
 import WhyWSA from "@/components/WhyWSA";
-import Impact from "@/components/Impact";
 import Testimonials from "@/components/Testimonials";
-
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 export default function Home() {
-    return (
-        <main className="bg-black text-white">
+        return (
+            <main className="bg-black text-white">
 
-            <Navbar />
+                    <Navbar />
 
-            <Hero />
+                    <Hero />
 
-            <Prestige />
+                    <Prestige />
 
-            <VisionMissionValues />
+                    <VisionMissionValues />
 
-            <Stats />
+                    <Stats />
 
-            <Programs />
+                    <Programs />
 
-            <CorporateTraining />
+                    <CorporateTraining />
 
-            <Masterclass />
+                    <Masterclass />
 
-            <ClubWSA />
+                    <ClubWSA />
 
-            <Events />
+                    <Events />
 
-            <Gallery />
+                    <Gallery />
 
-            <BoutiquePremium />
+                    <BoutiquePremium />
 
-            <Staffing />
+                    <Staffing />
 
-            <Partners />
+                    <Partners />
 
-            <Founder />
+                    <Founder />
 
-            <WhyWSA />
+                    <WhyWSA />
 
-            <Impact />
+                    <Testimonials />
 
-            <Testimonials />
+                    <Contact />
 
-            <Contact />
+                    <Footer />
 
-            <Footer />
+                    <WhatsAppFloat />
 
-            <WhatsAppFloat />
-
-        </main>
-    );
+            </main>
+        );
 }

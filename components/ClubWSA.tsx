@@ -1,89 +1,100 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Crown, Sparkles, Gift } from "lucide-react";
 
 export default function ClubWSA() {
+    const reduceMotion = useReducedMotion();
+
+    const benefits = [
+        "Invitations exclusives",
+        "Réductions spéciales membres",
+        "Rencontres privées",
+        "Accès prioritaire aux masterclass",
+    ];
+
     return (
         <section
             id="club-wsa"
-            className="relative overflow-hidden py-28 bg-gradient-to-br from-[#3B0F19] via-[#4A1421] to-[#120608]"
+            className="relative overflow-hidden bg-gradient-to-br from-[#3B0F19] via-[#4A1421] to-[#120608] py-12 sm:py-16 md:py-24 lg:py-28"
         >
             {/* Effets lumineux */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute top-10 left-10 w-72 h-72 rounded-full bg-[#D4AF37]/10 blur-3xl" />
-                <div className="absolute right-0 bottom-0 w-[400px] h-[400px] rounded-full bg-[#D4AF37]/10 blur-3xl" />
+            <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                <div className="absolute -left-20 top-10 h-48 w-48 rounded-full bg-[#D4AF37]/10 blur-3xl sm:h-72 sm:w-72" />
+                <div className="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-[#D4AF37]/10 blur-3xl sm:h-[400px] sm:w-[400px]" />
             </div>
 
-            <div className="relative max-w-7xl mx-auto px-6 lg:px-12">
+            <div className="relative mx-auto max-w-7xl px-4 sm:px-6 md:px-10 lg:px-12">
 
-                {/* Titre */}
+                {/* TITRE */}
                 <motion.div
-                    initial={{ opacity: 0, y: 40 }}
+                    initial={reduceMotion ? false : { opacity: 0, y: 25 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.7 }}
                     className="text-center"
                 >
-                    <span className="tracking-[0.4em] uppercase text-[#D4AF37] font-semibold">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#D4AF37] sm:text-xs sm:tracking-[0.4em]">
                         Communauté WSA
                     </span>
 
-                    <h2 className="mt-5 text-4xl md:text-5xl lg:text-6xl font-bold text-white">
-                        Club WSA Prestige
+                    <h2 className="mt-3 text-2xl font-bold leading-tight text-white sm:mt-4 sm:text-3xl md:text-5xl lg:text-6xl">
+                        Club WSA <span className="text-[#D4AF37]">Prestige</span>
                     </h2>
 
-                    <p className="max-w-3xl mx-auto mt-8 text-lg text-white/70 leading-relaxed">
+                    <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:mt-6 sm:text-base md:text-lg">
                         Rejoignez une communauté d'amateurs, de passionnés et de professionnels
                         partageant la même vision de l'excellence, de la découverte et du
                         raffinement.
                     </p>
                 </motion.div>
 
-                {/* Partie principale */}
-                <div className="grid lg:grid-cols-2 gap-12 mt-20 items-center">
+                {/* PARTIE PRINCIPALE */}
+                <div className="mt-10 grid items-center gap-8 sm:mt-12 md:gap-10 lg:mt-16 lg:grid-cols-2 lg:gap-14">
 
-                    {/* Carte membre en Or */}
+                    {/* CARTE MEMBRE EN OR */}
                     <motion.div
-                        initial={{ opacity: 0, x: -40 }}
+                        initial={reduceMotion ? false : { opacity: 0, x: -25 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
                     >
-                        <div className="relative rounded-[36px] overflow-hidden p-10 bg-gradient-to-br from-[#D4AF37] via-[#F0D37B] to-[#B8860B] shadow-[0_0_80px_rgba(212,175,55,0.25)]">
+                        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#D4AF37] via-[#F0D37B] to-[#B8860B] p-5 shadow-[0_0_50px_rgba(212,175,55,0.18)] sm:rounded-3xl sm:p-8 md:p-10">
 
-                            <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-white/10 blur-3xl" />
+                            <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/15 blur-3xl sm:h-64 sm:w-64" />
 
                             <div className="relative">
 
-                                <div className="flex justify-between items-start">
+                                <div className="flex items-start justify-between">
                                     <div>
-                                        <p className="uppercase tracking-[0.3em] text-black/70 text-sm">
+                                        <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-black/70 sm:text-xs sm:tracking-[0.3em]">
                                             Membership
                                         </p>
 
-                                        <h3 className="text-4xl font-bold text-black mt-3">
+                                        <h3 className="mt-2 text-2xl font-bold text-black sm:mt-3 sm:text-4xl">
                                             Club WSA
                                         </h3>
                                     </div>
 
-                                    <Crown className="text-black" size={42} />
+                                    <Crown
+                                        className="h-7 w-7 text-black sm:h-10 sm:w-10"
+                                    />
                                 </div>
 
-                                <div className="mt-20">
-                                    <p className="text-black/70 text-sm uppercase tracking-[0.2em]">
+                                <div className="mt-10 sm:mt-16 md:mt-20">
+                                    <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-black/70 sm:text-sm">
                                         Accès privilégié
                                     </p>
 
-                                    <p className="text-2xl text-black font-semibold mt-2">
+                                    <p className="mt-1 text-xl font-semibold text-black sm:mt-2 sm:text-2xl">
                                         Prestige Member
                                     </p>
                                 </div>
 
-                                <div className="mt-12 flex items-center gap-3">
-                                    <Sparkles className="text-black" />
+                                <div className="mt-6 flex items-center gap-2 border-t border-black/20 pt-4 sm:mt-10 sm:gap-3 sm:pt-5">
+                                    <Sparkles className="h-4 w-4 shrink-0 text-black sm:h-5 sm:w-5" />
 
-                                    <span className="text-black font-medium">
+                                    <span className="text-[10px] font-medium text-black sm:text-sm">
                                         Expériences • Réseautage • Dégustations
                                     </span>
                                 </div>
@@ -92,49 +103,43 @@ export default function ClubWSA() {
                         </div>
                     </motion.div>
 
-                    {/* Description */}
+                    {/* DESCRIPTION ET AVANTAGES */}
                     <motion.div
-                        initial={{ opacity: 0, x: 40 }}
+                        initial={reduceMotion ? false : { opacity: 0, x: 25 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
+                        className="lg:pl-2"
                     >
-                        <h3 className="text-3xl md:text-4xl font-bold text-white">
+                        <h3 className="text-2xl font-bold text-white sm:text-3xl md:text-4xl">
                             Bien plus qu'un club
                         </h3>
 
-                        <p className="mt-6 text-white/70 leading-relaxed text-lg">
+                        <p className="mt-3 text-sm leading-relaxed text-white/70 sm:mt-5 sm:text-base md:text-lg">
                             Le Club WSA est un espace privilégié pensé pour celles et ceux qui
                             souhaitent approfondir leur passion, vivre des expériences
                             exclusives et développer leur réseau dans un environnement
                             inspirant et raffiné.
                         </p>
 
-                        <div className="mt-8 space-y-4">
-                            <div className="flex items-center gap-3 text-white">
-                                <Gift className="text-[#D4AF37]" size={20} />
-                                Invitations exclusives
-                            </div>
+                        {/* AVANTAGES */}
+                        <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4">
 
-                            <div className="flex items-center gap-3 text-white">
-                                <Gift className="text-[#D4AF37]" size={20} />
-                                Réductions spéciales membres
-                            </div>
+                            {benefits.map((benefit, index) => (
+                                <div
+                                    key={index}
+                                    className="flex items-center gap-3 text-sm text-white sm:text-base"
+                                >
+                                    <Gift className="h-4 w-4 shrink-0 text-[#D4AF37] sm:h-5 sm:w-5" />
 
-                            <div className="flex items-center gap-3 text-white">
-                                <Gift className="text-[#D4AF37]" size={20} />
-                                Rencontres privées
-                            </div>
+                                    <span>{benefit}</span>
+                                </div>
+                            ))}
 
-                            <div className="flex items-center gap-3 text-white">
-                                <Gift className="text-[#D4AF37]" size={20} />
-                                Accès prioritaire aux masterclass
-                            </div>
                         </div>
                     </motion.div>
 
                 </div>
-
             </div>
         </section>
     );

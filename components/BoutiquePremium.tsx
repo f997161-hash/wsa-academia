@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
     ArrowRight,
     Wine,
@@ -54,49 +54,69 @@ const experiences = [
     },
 ];
 
+const pillars = [
+    {
+        icon: Wine,
+        title: "Culture",
+        text: "Découvrir l'univers des vins et spiritueux.",
+    },
+    {
+        icon: Award,
+        title: "Excellence",
+        text: "Valoriser les compétences et le savoir-faire.",
+    },
+    {
+        icon: Sparkles,
+        title: "Expérience",
+        text: "Apprendre à travers des expériences authentiques.",
+    },
+];
+
 export default function BoutiquePremium() {
+    const reduceMotion = useReducedMotion();
+
     return (
         <section
             id="boutique"
-            className="relative overflow-hidden bg-[#0B0B0B] py-20 md:py-28"
+            className="relative overflow-hidden bg-[#0B0B0B] py-12 sm:py-16 md:py-28"
         >
-
             {/* DECORATION DISCRETE */}
 
             <div className="pointer-events-none absolute inset-0">
-                <div className="absolute -top-40 right-0 h-[400px] w-[400px] rounded-full bg-[#D4AF37]/[0.06] blur-[120px]" />
-                <div className="absolute bottom-0 left-0 h-[350px] w-[350px] rounded-full bg-[#D4AF37]/[0.04] blur-[110px]" />
+                <div className="absolute -top-40 right-0 h-[300px] w-[300px] rounded-full bg-[#D4AF37]/[0.06] blur-[100px] sm:h-[400px] sm:w-[400px]" />
+
+                <div className="absolute bottom-0 left-0 h-[250px] w-[250px] rounded-full bg-[#D4AF37]/[0.04] blur-[90px] sm:h-[350px] sm:w-[350px]" />
             </div>
 
-            <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+            <div className="relative mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">
 
                 {/* EN-TETE */}
 
                 <motion.div
-                    initial={{ opacity: 0, y: 25 }}
+                    initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.7 }}
-                    className="mb-14 text-center md:mb-20"
+                    transition={{ duration: 0.6 }}
+                    className="mb-8 text-center sm:mb-12 md:mb-20"
                 >
-                    <div className="mb-6 flex items-center justify-center gap-3">
-                        <span className="h-px w-10 bg-[#D4AF37]" />
+                    <div className="mb-4 flex items-center justify-center gap-3 sm:mb-6">
+                        <span className="h-px w-7 bg-[#D4AF37] sm:w-10" />
 
-                        <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#D4AF37] md:text-sm">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#D4AF37] sm:text-xs md:text-sm">
                             L'univers WSA
                         </span>
 
-                        <span className="h-px w-10 bg-[#D4AF37]" />
+                        <span className="h-px w-7 bg-[#D4AF37] sm:w-10" />
                     </div>
 
-                    <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
+                    <h2 className="text-3xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
                         Boutique{" "}
                         <span className="text-[#D4AF37]">
                             Premium
                         </span>
                     </h2>
 
-                    <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-gray-400 sm:text-base md:text-lg">
+                    <p className="mx-auto mt-4 max-w-2xl text-xs leading-6 text-gray-400 sm:mt-6 sm:text-base sm:leading-7 md:text-lg">
                         Découvrez l'univers de Wines & Spirits Academia :
                         des rencontres, des expériences et un savoir-faire
                         dédiés à l'excellence des vins et spiritueux.
@@ -107,13 +127,13 @@ export default function BoutiquePremium() {
                 {/* GRANDE PHOTOGRAPHIE */}
 
                 <motion.div
-                    initial={{ opacity: 0, y: 35 }}
+                    initial={reduceMotion ? false : { opacity: 0, y: 25 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
-                    className="group relative overflow-hidden rounded-2xl border border-[#D4AF37]/20 md:rounded-[30px]"
+                    transition={{ duration: 0.7 }}
+                    className="group relative overflow-hidden rounded-xl border border-[#D4AF37]/20 sm:rounded-2xl md:rounded-[30px]"
                 >
-                    <div className="relative h-[380px] sm:h-[480px] lg:h-[580px]">
+                    <div className="relative h-[250px] sm:h-[380px] md:h-[480px] lg:h-[580px]">
 
                         <img
                             src="/images/boutique/equipe-wsa.webp"
@@ -121,24 +141,24 @@ export default function BoutiquePremium() {
                             className="h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-[1.03]"
                         />
 
-                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-transparent" />
 
                         <div className="absolute inset-0 flex items-end">
-                            <div className="max-w-3xl p-6 sm:p-10 md:p-14">
+                            <div className="max-w-3xl p-4 sm:p-8 md:p-14">
 
-                                <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-black/50 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#D4AF37] backdrop-blur-md">
-                                    <Award size={15} />
+                                <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/50 bg-black/60 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-[#D4AF37] backdrop-blur-md sm:px-4 sm:py-2 sm:text-xs">
+                                    <Award size={13} />
                                     L'esprit WSA
                                 </span>
 
-                                <h3 className="mt-5 text-3xl font-bold leading-tight text-white sm:text-4xl md:text-6xl">
+                                <h3 className="mt-3 text-2xl font-bold leading-tight text-white sm:mt-5 sm:text-4xl md:text-6xl">
                                     L'excellence se construit
                                     <span className="block text-[#D4AF37]">
                                         ensemble.
                                     </span>
                                 </h3>
 
-                                <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base md:text-lg">
+                                <p className="mt-2 max-w-xl text-[11px] leading-relaxed text-white/80 sm:mt-5 sm:text-base md:text-lg">
                                     Des expériences authentiques, des
                                     rencontres enrichissantes et une
                                     passion commune pour les métiers
@@ -153,52 +173,36 @@ export default function BoutiquePremium() {
 
                 {/* TROIS PILIERS */}
 
-                <div className="mt-14 grid gap-5 sm:grid-cols-3 md:mt-20">
+                <div className="mt-8 grid grid-cols-3 gap-2 sm:mt-12 sm:gap-4 md:mt-20">
 
-                    {[
-                        {
-                            icon: Wine,
-                            title: "Culture",
-                            text: "Découvrir l'univers des vins et spiritueux.",
-                        },
-                        {
-                            icon: Award,
-                            title: "Excellence",
-                            text: "Valoriser les compétences et le savoir-faire.",
-                        },
-                        {
-                            icon: Sparkles,
-                            title: "Expérience",
-                            text: "Apprendre à travers des expériences authentiques.",
-                        },
-                    ].map((item, index) => {
+                    {pillars.map((item, index) => {
                         const Icon = item.icon;
 
                         return (
                             <motion.div
                                 key={item.title}
-                                initial={{ opacity: 0, y: 20 }}
+                                initial={reduceMotion ? false : { opacity: 0, y: 15 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{
-                                    duration: 0.6,
-                                    delay: index * 0.12,
+                                    duration: 0.5,
+                                    delay: index * 0.1,
                                 }}
-                                className="flex items-start gap-4 rounded-2xl border border-white/10 bg-[#141414] p-5 transition-colors duration-300 hover:border-[#D4AF37]/40 sm:p-6"
+                                className="rounded-xl border border-white/10 bg-[#141414] p-3 transition-colors duration-300 hover:border-[#D4AF37]/40 sm:flex sm:items-start sm:gap-4 sm:rounded-2xl sm:p-5 md:p-6"
                             >
-                                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#D4AF37]/10">
+                                <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[#D4AF37]/10 sm:mb-0 sm:h-11 sm:w-11 sm:shrink-0 sm:rounded-xl">
                                     <Icon
-                                        size={23}
-                                        className="text-[#D4AF37]"
+                                        size={17}
+                                        className="text-[#D4AF37] sm:h-6 sm:w-6"
                                     />
                                 </div>
 
                                 <div>
-                                    <h3 className="text-lg font-bold text-white">
+                                    <h3 className="text-[11px] font-bold text-white sm:text-base md:text-lg">
                                         {item.title}
                                     </h3>
 
-                                    <p className="mt-2 text-sm leading-relaxed text-gray-400">
+                                    <p className="mt-1 text-[10px] leading-relaxed text-gray-400 sm:mt-2 sm:text-xs md:text-sm">
                                         {item.text}
                                     </p>
                                 </div>
@@ -211,28 +215,28 @@ export default function BoutiquePremium() {
 
                 {/* GALERIE */}
 
-                <div className="mt-20 md:mt-28">
+                <div className="mt-12 sm:mt-16 md:mt-28">
 
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={reduceMotion ? false : { opacity: 0, y: 15 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.7 }}
-                        className="mb-9"
+                        transition={{ duration: 0.6 }}
+                        className="mb-5 sm:mb-8"
                     >
-                        <div className="flex items-center gap-3 text-[#D4AF37]">
-                            <Camera size={21} />
+                        <div className="flex items-center gap-2 text-[#D4AF37] sm:gap-3">
+                            <Camera size={18} />
 
-                            <span className="text-xs font-semibold uppercase tracking-[0.3em] sm:text-sm">
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.25em] sm:text-sm">
                                 Galerie WSA
                             </span>
                         </div>
 
-                        <h3 className="mt-4 text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+                        <h3 className="mt-3 text-2xl font-bold text-white sm:mt-4 sm:text-4xl md:text-5xl">
                             Au cœur de nos expériences.
                         </h3>
 
-                        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gray-400 sm:text-base">
+                        <p className="mt-2 max-w-2xl text-xs leading-relaxed text-gray-400 sm:mt-4 sm:text-base">
                             Quelques instants qui illustrent notre
                             engagement, nos rencontres et notre
                             univers professionnel.
@@ -240,28 +244,30 @@ export default function BoutiquePremium() {
                     </motion.div>
 
 
-                    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {/* PHOTOGRAPHIES */}
+
+                    <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3 lg:gap-5">
 
                         {experiences.map((item, index) => (
 
                             <motion.article
                                 key={item.title}
-                                initial={{ opacity: 0, y: 30 }}
+                                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{
                                     once: true,
                                     amount: 0.1,
                                 }}
                                 transition={{
-                                    duration: 0.6,
-                                    delay: (index % 3) * 0.1,
+                                    duration: 0.5,
+                                    delay: (index % 3) * 0.08,
                                 }}
-                                className="group overflow-hidden rounded-2xl border border-white/10 bg-[#141414] transition-all duration-500 hover:-translate-y-1 hover:border-[#D4AF37]/50"
+                                className="group overflow-hidden rounded-xl border border-white/10 bg-[#141414] transition-all duration-500 hover:-translate-y-1 hover:border-[#D4AF37]/50 sm:rounded-2xl"
                             >
 
                                 {/* PHOTOGRAPHIE */}
 
-                                <div className="relative h-[260px] overflow-hidden sm:h-[280px]">
+                                <div className="relative h-[115px] overflow-hidden sm:h-[190px] md:h-[220px] lg:h-[240px]">
 
                                     <img
                                         src={item.image}
@@ -272,7 +278,7 @@ export default function BoutiquePremium() {
 
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
 
-                                    <span className="absolute bottom-4 left-4 rounded-full border border-[#D4AF37]/50 bg-black/60 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#D4AF37] backdrop-blur-md sm:text-xs">
+                                    <span className="absolute bottom-2 left-2 max-w-[90%] rounded-full border border-[#D4AF37]/50 bg-black/70 px-2 py-1 text-[7px] font-semibold uppercase tracking-wide text-[#D4AF37] backdrop-blur-md sm:bottom-4 sm:left-4 sm:px-3 sm:py-2 sm:text-[10px] md:text-xs">
                                         {item.category}
                                     </span>
 
@@ -281,25 +287,25 @@ export default function BoutiquePremium() {
 
                                 {/* TEXTE */}
 
-                                <div className="p-5 sm:p-6">
+                                <div className="p-2.5 sm:p-4 md:p-6">
 
-                                    <h4 className="text-xl font-bold text-white transition-colors duration-300 group-hover:text-[#D4AF37]">
+                                    <h4 className="text-xs font-bold leading-snug text-white transition-colors duration-300 group-hover:text-[#D4AF37] sm:text-lg md:text-xl">
                                         {item.title}
                                     </h4>
 
-                                    <p className="mt-3 text-sm leading-relaxed text-gray-400">
+                                    <p className="mt-1.5 text-[10px] leading-relaxed text-gray-400 sm:mt-3 sm:text-xs md:text-sm">
                                         {item.description}
                                     </p>
 
-                                    <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
+                                    <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-2 sm:mt-4 sm:pt-3">
 
-                                        <span className="text-xs font-semibold uppercase tracking-wider text-[#D4AF37]">
+                                        <span className="text-[8px] font-semibold uppercase tracking-wider text-[#D4AF37] sm:text-[10px] md:text-xs">
                                             WSA ACADEMIA
                                         </span>
 
                                         <ArrowRight
-                                            size={18}
-                                            className="text-[#D4AF37] transition-transform duration-300 group-hover:translate-x-2"
+                                            size={14}
+                                            className="text-[#D4AF37] transition-transform duration-300 group-hover:translate-x-2 sm:h-[18px] sm:w-[18px]"
                                         />
 
                                     </div>
@@ -318,23 +324,23 @@ export default function BoutiquePremium() {
                 {/* SIGNATURE FINALE */}
 
                 <motion.div
-                    initial={{ opacity: 0, y: 25 }}
+                    initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.7 }}
-                    className="mt-20 border-t border-[#D4AF37]/20 pt-12 text-center md:mt-28 md:pt-16"
+                    transition={{ duration: 0.6 }}
+                    className="mt-12 border-t border-[#D4AF37]/20 pt-8 text-center sm:mt-16 sm:pt-12 md:mt-28 md:pt-16"
                 >
 
                     <Wine
-                        size={34}
-                        className="mx-auto text-[#D4AF37]"
+                        size={27}
+                        className="mx-auto text-[#D4AF37] sm:h-[34px] sm:w-[34px]"
                     />
 
-                    <h3 className="mt-6 text-2xl font-bold text-white sm:text-3xl md:text-4xl">
+                    <h3 className="mt-4 text-xl font-bold text-white sm:mt-6 sm:text-3xl md:text-4xl">
                         Wines & Spirits Academia
                     </h3>
 
-                    <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-gray-400 sm:text-base">
+                    <p className="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-gray-400 sm:mt-4 sm:text-base">
                         Cultiver la passion, transmettre l'expertise
                         et accompagner l'excellence des métiers
                         des vins et spiritueux.
@@ -342,10 +348,10 @@ export default function BoutiquePremium() {
 
                     <a
                         href="#contact"
-                        className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#D4AF37] px-7 py-3.5 text-sm font-bold text-black transition-all duration-300 hover:scale-105 hover:bg-[#E8C75A]"
+                        className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-5 py-2.5 text-xs font-bold text-black transition-all duration-300 hover:scale-105 hover:bg-[#E8C75A] sm:mt-8 sm:gap-3 sm:px-7 sm:py-3.5 sm:text-sm"
                     >
                         Contacter WSA
-                        <ArrowRight size={18} />
+                        <ArrowRight size={16} />
                     </a>
 
                 </motion.div>

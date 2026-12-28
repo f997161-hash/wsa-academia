@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
 const trainings = [
     {
@@ -36,6 +37,8 @@ const trainings = [
 ];
 
 export default function CorporateTraining() {
+    const shouldReduceMotion = useReducedMotion();
+
     const whatsappMessage = encodeURIComponent(
         "Bonjour WSA Cameroun, je souhaite recevoir des informations concernant vos formations entreprises."
     );
@@ -43,95 +46,203 @@ export default function CorporateTraining() {
     return (
         <section
             id="corporate"
-            className="relative py-20 md:py-24 overflow-hidden bg-gradient-to-b from-black via-[#090909] to-[#111111]"
+            className="
+                relative isolate overflow-hidden
+                bg-gradient-to-b
+                from-black via-[#090909] to-[#111111]
+                px-4 py-12
+                sm:px-8 sm:py-20
+                md:py-24
+            "
         >
-            {/* Effets lumineux discrets */}
-            <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute top-20 right-10 w-80 h-80 rounded-full bg-[#B8860B]/10 blur-3xl" />
-                <div className="absolute bottom-10 left-10 w-72 h-72 rounded-full bg-yellow-500/5 blur-3xl" />
+            {/* EFFETS LUMINEUX */}
+
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10"
+            >
+                <div className="absolute right-0 top-20 h-64 w-64 rounded-full bg-[#B8860B]/10 blur-3xl sm:h-80 sm:w-80" />
+
+                <div className="absolute bottom-10 left-0 h-56 w-56 rounded-full bg-yellow-500/5 blur-3xl sm:h-72 sm:w-72" />
             </div>
 
-            <div className="relative max-w-6xl mx-auto px-6 lg:px-12">
+            <div className="relative mx-auto max-w-6xl">
 
-                {/* Présentation */}
+                {/* PRÉSENTATION */}
+
                 <motion.div
-                    initial={{ opacity: 0, y: 25 }}
+                    initial={
+                        shouldReduceMotion
+                            ? false
+                            : { opacity: 0, y: 20 }
+                    }
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7 }}
                     viewport={{ once: true }}
                     className="text-center"
                 >
-                    <span className="tracking-[0.35em] uppercase text-[#B8860B] text-sm font-semibold">
+                    <span
+                        className="
+                            text-[10px] font-semibold uppercase
+                            tracking-[0.25em] text-[#B8860B]
+                            sm:text-sm sm:tracking-[0.35em]
+                        "
+                    >
                         Formation Entreprise
                     </span>
 
-                    <h2 className="mt-5 text-3xl md:text-5xl lg:text-6xl font-bold">
-                        Développez le potentiel de vos équipes
+                    <h2
+                        className="
+                            mx-auto mt-3 max-w-4xl
+                            font-title text-2xl font-semibold
+                            leading-tight text-white
+                            sm:mt-5 sm:text-4xl
+                            lg:text-6xl
+                        "
+                    >
+                        Développez le potentiel
+                        <span className="block text-[#D4AF37]">
+                            de vos équipes
+                        </span>
                     </h2>
 
-                    <p className="max-w-3xl mx-auto mt-6 text-gray-400 text-base md:text-lg leading-relaxed">
-                        WSA Cameroun accompagne les entreprises, établissements
-                        hôteliers, restaurants et organisations dans le
-                        renforcement des compétences, de la culture du service
-                        et de la performance professionnelle.
+                    <p
+                        className="
+                            mx-auto mt-4 max-w-3xl
+                            text-sm leading-relaxed text-gray-400
+                            sm:mt-6 sm:text-lg
+                        "
+                    >
+                        WSA Cameroun accompagne les entreprises,
+                        établissements hôteliers, restaurants et
+                        organisations dans le renforcement des compétences,
+                        de la culture du service et de la performance
+                        professionnelle.
                     </p>
                 </motion.div>
 
-                {/* Domaines de formation : présentation verticale */}
-                <div className="max-w-4xl mx-auto mt-12 md:mt-16">
+                {/* DOMAINES DE FORMATION */}
 
+                <div
+                    className="
+                        mx-auto mt-7 max-w-4xl
+                        border-t border-[#B8860B]/25
+                        sm:mt-14
+                    "
+                >
                     {trainings.map((item, index) => (
-                        <motion.div
+                        <motion.article
                             key={item.title}
-                            initial={{ opacity: 0, x: -20 }}
+                            initial={
+                                shouldReduceMotion
+                                    ? false
+                                    : { opacity: 0, x: -15 }
+                            }
                             whileInView={{ opacity: 1, x: 0 }}
                             transition={{
-                                duration: 0.5,
-                                delay: index * 0.07,
+                                duration: 0.45,
+                                delay: shouldReduceMotion
+                                    ? 0
+                                    : index * 0.06,
                             }}
                             viewport={{ once: true }}
-                            className="group py-5 md:py-6 border-b border-[#B8860B]/20"
+                            className="
+                                group grid grid-cols-1
+                                gap-1 border-b
+                                border-[#B8860B]/20
+                                py-3
+                                sm:grid-cols-[35%_1fr]
+                                sm:items-center sm:gap-8
+                                sm:py-5
+                            "
                         >
-                            <div className="flex flex-col md:flex-row md:items-center md:gap-10">
+                            <h3
+                                className="
+                                    text-sm font-semibold
+                                    text-[#E8D5A3]
+                                    transition-colors
+                                    group-hover:text-[#D4AF37]
+                                    sm:text-lg
+                                "
+                            >
+                                {item.title}
+                            </h3>
 
-                                <h3 className="text-lg md:text-xl font-semibold text-white md:w-[35%] shrink-0 group-hover:text-[#D4AF37] transition-colors">
-                                    {item.title}
-                                </h3>
-
-                                <p className="mt-2 md:mt-0 text-sm md:text-base text-gray-400 leading-relaxed">
-                                    {item.description}
-                                </p>
-
-                            </div>
-                        </motion.div>
+                            <p
+                                className="
+                                    text-xs leading-relaxed
+                                    text-gray-400
+                                    sm:text-sm md:text-base
+                                "
+                            >
+                                {item.description}
+                            </p>
+                        </motion.article>
                     ))}
-
                 </div>
 
-                {/* Appel à l'action */}
+                {/* APPEL À L'ACTION */}
+
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={
+                        shouldReduceMotion
+                            ? false
+                            : { opacity: 0, y: 15 }
+                    }
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="mt-12 md:mt-16 text-center"
+                    className="
+                        mx-auto mt-8 max-w-3xl
+                        text-center
+                        sm:mt-14
+                    "
                 >
-                    <h3 className="text-2xl md:text-3xl font-bold">
-                        Construisons ensemble votre programme de formation
+                    <h3
+                        className="
+                            font-title text-xl font-semibold
+                            leading-snug text-white
+                            sm:text-3xl
+                        "
+                    >
+                        Construisons ensemble votre programme
+                        de formation
                     </h3>
 
-                    <p className="text-gray-400 mt-4 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
-                        Nos experts conçoivent des programmes adaptés à votre
-                        secteur, votre culture et vos ambitions.
+                    <p
+                        className="
+                            mx-auto mt-2 max-w-2xl
+                            text-xs leading-relaxed text-gray-400
+                            sm:mt-4 sm:text-base
+                        "
+                    >
+                        Nos experts conçoivent des programmes adaptés
+                        à votre secteur, votre culture et vos ambitions.
                     </p>
 
                     <a
                         href={`https://wa.me/237677596991?text=${whatsappMessage}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-7 inline-block px-8 py-3.5 rounded-full bg-[#B8860B] text-black font-semibold hover:bg-yellow-500 transition-all duration-300"
+                        className="
+                            mt-5 inline-flex min-h-11
+                            items-center justify-center gap-2
+                            rounded-full bg-[#B8860B]
+                            px-6 py-3
+                            text-xs font-semibold text-black
+                            transition-all duration-300
+                            hover:bg-[#D4AF37]
+                            hover:shadow-[0_0_25px_rgba(212,175,55,0.2)]
+                            sm:mt-7 sm:min-h-12
+                            sm:px-8 sm:text-sm
+                        "
                     >
                         Demander une consultation
+
+                        <ArrowUpRight
+                            size={17}
+                            aria-hidden="true"
+                        />
                     </a>
                 </motion.div>
 
